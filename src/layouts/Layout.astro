@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/sidebar.astro';
+import FooterNavBar from '../components/FooterNavBar.astro';
 import { ClientRouter } from 'astro:transitions';
 ---
 
@@ -13,9 +14,12 @@ import { ClientRouter } from 'astro:transitions';
 		<ClientRouter />
 		<title>Astro Basics</title>
 	</head>
-	<body>
+	<body class="flex h-dvh overflow-hidden">
 		<Sidebar/>
-		<slot />
+		<main class="bg-neutral-950 w-full overflow-y-auto flex flex-grow flex-col relative">
+			<slot />
+			<FooterNavBar/>
+		</main>
 	</body>
 </html>
 
