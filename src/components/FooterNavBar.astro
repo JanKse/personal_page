@@ -3,30 +3,30 @@ const { pathname } = Astro.url;
 import {isActive} from '../js/helpers'
 
 ---
-<nav class="lg:hidden w-full h-20 bg-neutral-900 fixed border-t border-neutral-700 shadow-md bottom-0 left-0 z-50">
-    <div class="mx-auto w-full px-4 h-full max-w[900px]">
-        <div class="flex items-center h-full w-full gap-0.5 overflow-x-auto">
-            <a href="/" class="">
+<nav class="lg:hidden w-full h-20 bg-neutral-900 fixed border-t shadow-md bottom-0 left-0 z-50 border-neutral-700">
+    <div class="mx-auto w-full px-4 h-full">
+        <div class="flex items-center h-full w-full gap-1 overflow-x-auto scrollbar-hide">
+            <a href="/" class="block">
                 <button
                 class:list={isActive(pathname,"/")}
-                class="border whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
+                class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col items-center justify-center">
                     
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-compass"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                     <span>Explore</span>
                 </button>
             </a>
-            <a href="/experience" class="">
+            <a href="/experience" class="block">
                 <button 
                     class:list={isActive(pathname,"/experience")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium  transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
+                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-briefcase"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
                     <span>Experience</span>
                 </button>
             </a>
-            <a href="/projects" class="">
+            <a href="/projects" class="block">
                 <button 
                     class:list={isActive(pathname,"/projects")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
+                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
                     <span>Projects</span>
                 </button>
@@ -34,7 +34,7 @@ import {isActive} from '../js/helpers'
             <a href="/services" class="block">
                 <button 
                     class:list={isActive(pathname,"/services")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
+                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col max-w-16 items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                     <span>Services</span>
                 </button>
@@ -42,23 +42,7 @@ import {isActive} from '../js/helpers'
             <a href="/about" class="block">
                 <button 
                 class:list={isActive(pathname,"/about")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    <span>About</span>
-                </button>
-            </a>
-            <a href="/about" class="block">
-                <button 
-                class:list={isActive(pathname,"/about")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    <span>About</span>
-                </button>
-            </a>
-            <a href="/about" class="block">
-                <button 
-                class:list={isActive(pathname,"/about")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex min-w-max flex-col w-fit max-w-16 h-14 m-0 items-center justify-center">
+                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                     <span>About</span>
                 </button>
