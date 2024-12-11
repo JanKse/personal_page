@@ -5,11 +5,11 @@ import {isActive} from '../js/helpers'
 ---
 <nav class="lg:hidden w-full h-20 bg-neutral-900 fixed border-t shadow-md bottom-0 left-0 z-50 border-neutral-700">
     <div class="mx-auto w-full px-4 h-full">
-        <div class="flex items-center h-full w-full gap-1 overflow-x-auto scrollbar-hide">
+        <div class="flex items-center h-full w-full gap-0.5 overflow-x-auto scrollbar-hide">
             <a href="/" class="block">
                 <button
                 class:list={isActive(pathname,"/")}
-                class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 m-0 w-fit max-w-16 px-4 py-2 flex flex-col items-center justify-center">
+                class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 min-w px-2 py-1 flex flex-col items-center justify-center">
                     
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-compass"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                     <span>Explore</span>
@@ -18,7 +18,7 @@ import {isActive} from '../js/helpers'
             <a href="/experience" class="block">
                 <button 
                     class:list={isActive(pathname,"/experience")}
-                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-4 py-2 flex flex-col items-center justify-center">
+                    class="border whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:opacity-[0.64] transition-all duration-300 px-2 py-1 flex flex-col items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-briefcase"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
                     <span>Experience</span>
                 </button>
