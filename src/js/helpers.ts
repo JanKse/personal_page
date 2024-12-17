@@ -1,8 +1,8 @@
 function isActive(pathname: string, currentPath: string){
     if(pathname == currentPath){
-        return ["text-neutral-100", "bg-neutral-800 border-neutral-700"]
+        return ["text-neutral-100", "bg-neutral-700 border-neutral-600"]
     }
-    return ["text-neutral-500 border-neutral-900"]
+    return ["text-neutral-400 border-neutral-800"]
 }
 
 
