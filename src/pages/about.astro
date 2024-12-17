@@ -6,12 +6,34 @@ import Layout from '../layouts/Layout.astro';
 <Layout>
   
      
-        <div class="space-y-10 lg:space-y-16 pb-8">
-            <div class="space-y-1">
-                <h1 class="text-4xl lg:text-5xl font-semibold text-white">About</h1>
-                <p class="font-medium text-neutral-500">Crafting memorable digital experiences.</p>
+        <section class="w-full space-y-8 flex-grow text-neutral-500">
+            <div class="flex items-center justify-center gap-10 px-4 md:px-6 flex-col lg:flex-row lg:gap-20">
+                <div class="flex flex-col items-start gap-6 w-full">
+                    <div class="space-y">
+                        <h2 class="text-4xl font-semibold md:text-5xl text-white">About Me</h2>
+                        <p class="max-w-[600px] md:text-xl lg:text xl:text-xl">
+
+                        </p>
+                    </div>
+                    <div class="grid grid-cols01 lg:grid-cols-2 gap-6 text-balance">
+                        <div class="gap-2.5">
+                            <h3 class="text-lg font-semibold text-white">Background</h3>
+                            <p></p>
+                        </div>
+                        <div class="gap-2.5">
+                            <h3 class="text-lg font-semibold text-white">Skills</h3>
+                        </div>
+                        <div class="gap-2.5">
+                            <h3 class="text-lg font-semibold text-white">Interests</h3>
+                        </div>
+                        <div class="gap-2.5">
+                            <h3 class="text-lg font-semibold text-white">Hobbies</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center w-full lg:w-1/2">
+
+                </div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols2 gap-6">
-            </div>
-        </div>
+        </section>
 </Layout>
