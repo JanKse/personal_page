@@ -3,9 +3,9 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 
-const blog = defineCollection({
+const toughts = defineCollection({
   // Load data from Markdown files on disk
-  loader: glob({ pattern: "**/*.md", base: "./src/data/blog" })
+  loader: glob({ pattern: "**/*.md", base: "./src/data/toughts" })
 });
 
 const projects = defineCollection({
@@ -14,4 +14,4 @@ const projects = defineCollection({
   });
 
 
-  export const collections = {blog, projects}
+  export const collections = {toughts, projects}

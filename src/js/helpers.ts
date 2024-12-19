@@ -6,5 +6,18 @@ function isActive(pathname: string, currentPath: string){
 }
 
 
+function sortByDate(date1: any, date2: any){
+    const dateA: any = new Date(date1);
+    const dateB: any = new Date(date2);
+    return dateB - dateA;
+}
 
-export {isActive}
+function formatDate(date:any){
+    const options = {year: 'numeric', month: 'long', day: 'numeric'}
+    let fdate: string = new Date(date).toLocaleDateString('en-GB', options)
+    
+    return fdate
+}
+
+
+export {isActive, sortByDate, formatDate}

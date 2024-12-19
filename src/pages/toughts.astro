@@ -1,11 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ToughtsCard from '../components/ToughtsCard.astro';
+import { getCollection } from 'astro:content';
+const allToughts = await getCollection('toughts');
+import {formatDate} from '../js/helpers'
 ---
 
 <Layout>
-    <div class="space-y-10 lg:space-y-16 pb-8">
-        <div class="flex flex-grow flex-col items-start justify-center w-full text-center">
-            <h1 class="text-4xl lg:text-5xl font-semibold text-muted-foreground w-full text-center text-neutral-300">Coming Soon</h1>
+    <div class="flex flex-col w-full relative flex-grow">
+        <div class="space-y-10 lg:space-y-16 pb-8">
+            <div class="space-y-1">
+                <h1 class="text-4xl lg:text-5xl font-semibold text-neutral-100">Thoughts</h1>
+                <p class="text-neutral-400 font-medium">A Selection of ideas and thoughts to inspire, learn, and create.</p>
+            </div>
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {allToughts.map(tought => (
+                <ToughtsCard title={tought.data.title} description={tought.data.description} id={tought.id} date={formatDate(tought.data.date)} tags={tought.data.tags}></ToughtsCard>
+
+            ))}
+           </div>
         </div>
     </div>
 </Layout>

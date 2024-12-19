@@ -1,6 +1,7 @@
 ---
 import Sidebar from '../components/sidebar.astro';
 import FooterNavBar from '../components/FooterNavBar.astro';
+import MobileHeader from '../components/MobileHeader.astro';
 import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 ---
@@ -19,7 +20,8 @@ import { ClientRouter } from 'astro:transitions';
 		<Sidebar/>
 		<main class="w-full overflow-y-auto flex-grow flex flex-col relative">
 			<div class="mx-auto w-full max-w-[900px] px-4 flex-grow flex">
-				<div class="flex flex-col w-full relative flex-grow pt-24">
+				<MobileHeader/>
+				<div class="flex flex-col w-full relative flex-grow pt-24 mb-24 lg:mb-0">
 					<slot />
 					<Footer/>
 					<FooterNavBar/>

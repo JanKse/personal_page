@@ -7,7 +7,18 @@ import {isActive} from '../js/helpers'
  
  <aside class="h-dvh lg:flex flex-col hidden flex-grow w-[17rem] border-r border-neutral-700 z-10 sticky top-0 will-change-transform transition-all duration-500">
 	<nav class="px-3 py-4 bg-neutral-800 overflow-y-auto scrollbar-hide text-sm transform-none origin-[50%,50%,0px] flex flex-col flex-grow">
-		<div class="flex flex-col py-2.5 px-2">
+		
+		<a href="/" class="w-full flex items-center gap-3 py-6 px-4 text-neutral-100">
+			<span class="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full transition-all duration-500">
+				<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>			</span>
+			<div class="transition-all leading-5 duration-500 min-w-max opacity-1 h-full block">
+				<p class="font-semibold text-lg">Jan Ksenak</p>
+				<p class="font-medium text-xs text-neutral-400">Automation Engineer</p>
+			</div>
+		</a>
+		
+		
+		<div class="flex flex-col py-2.5 px-2 ">
 			<a href="/">
 				<div 
 				class="rounded-md gap-3 flex items-center p-2.5 py-1.5 transition-all min-h-10 hover:text-white"

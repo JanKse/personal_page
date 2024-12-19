@@ -1,6 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageCard from '../components/PageCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ToughtsSmallCard from '../components/ToughtsSmallCard.astro';
+import { getCollection } from 'astro:content';
+import {sortByDate} from '../js/helpers'
+const allProjects = await getCollection('projects');
+const allToughts = await getCollection('toughts');
 
+const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(1,3)
+const ltsToughts = allToughts.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(1,3)
 ---
 
 <Layout>
@@ -15,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
                 <br>exploring cutting-edge technologies, and engaging in outdoor adventures.</h3>
             <div class="flex items-center gap-3 text-neutral-100">
                 <a href="/about">
-                    <button class="border-neutral-600 bg-neutral-900 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary border-accent-foreground border text-primary-foreground shadow hover:opacity-[0.64] transition-all duration-300 h-9 px-4 py-2">About</button>
+                    <button class="border-neutral-600  bg-neutral-800 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary border-accent-foreground border text-primary-foreground shadow hover:opacity-[0.64] transition-all duration-300 h-9 px-4 py-2">About</button>
                 </a>
                 <button class="border-neutral-600 bg-neutral-900 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input text-primary-foreground shadow-sm bg-accent hover:text-foreground hover:opacity-[0.64] transition-all duration-300 h-9 px-4 py-2 gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -24,6 +33,34 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <div class="space-y-5">
             <h3 class="font-medium text-lg text-neutral-100">New drops</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {ltsProjects.map(project => (
+                    <ProjectCard title={project.data.title} description={project.data.description} tags={project.data.tags} id={project.id}></ProjectCard>
+
+                ))}
+           </div>
+        </div>
+        <div class="rounded-xl border overflow-hidden border-neutral-600 bg-neutral-900 text-neutral-100">
+            <div class="h-full bg-neutral-900">
+                <div class="p-6">
+                    <h3 class="font-medium text-lg">Thoughts</h3>
+                    <p class="font-medium text-sm text-neutral-400">Sharing experiences and knowledge on system design & tech.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-1 px-4 pb-4">
+                    {ltsToughts.map(tought => (
+                        <ToughtsSmallCard title={tought.data.title} description={tought.data.description} id={tought.id}></ToughtsSmallCard>
+    
+                    ))}
+                </div>
+            </div>
+        </div>
+        <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <PageCard title="toughts" description="Dive into my quick thoughts." buttonText="View Feed">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+            </PageCard>
+            <PageCard title="Projects" description="Explore my diverse projects in web development and beyond." buttonText="View Projects">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </PageCard>        
         </div>
     </div>
 
