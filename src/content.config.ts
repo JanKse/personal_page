@@ -3,14 +3,22 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 
-const toughts = defineCollection({
-  // Load data from Markdown files on disk
-  loader: glob({ pattern: "**/*.md", base: "./src/data/toughts" })
-});
-
 const projects = defineCollection({
     // Load data from Markdown files on disk
-    loader: glob({ pattern: "**/*.md", base: "./src/data/projects" })
+    loader: glob({ pattern: "**/*.md", base: "./src/data/projects" }),
+    schema: ({ image }) => z.object({
+      title: z.string(),
+      description: z.string(),
+      alt: z.string(),
+      imgPath: image(),
+      date: z.date(),
+      tags: z.array(z.string()),
+    }),
+});
+
+const toughts = defineCollection({
+    // Load data from Markdown files on disk
+    loader: glob({ pattern: "**/*.md", base: "./src/data/toughts" })
   });
 
 

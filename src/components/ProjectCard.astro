@@ -1,21 +1,25 @@
 ---
-const { title, description, tags, id } = Astro.props;
+const { project } = Astro.props;
+import { Image } from 'astro:assets';
+
+
+
 ---
 
 
-<a href={`/projects/${id}`}>
+<a href={`/projects/${project.id}`}>
     <div class="rounded-xl border border-neutral-700 bg-neutral-800 w-full overflow-hidden text-neutral-100">
         <div class="w-full aspect-video relative overflow-hidden rounded-md">
-
+             <Image src={project.data.imgPath}  alt={project.data.alt}/>
         </div>
         <div class="flex items-center py-4 justify-between px-6">
             <div class="w-[80%]">
-                <h3 title={title} class="font-medium truncate w-[90%]">{title}</h3>
-                <p title={description} class="text-xs text-neutral-400 font-medium line-clamp-2" >{description}</p>
+                <h3 title={project.title} class="font-medium truncate w-[90%]">{project.data.title}</h3>
+                <p title={project.data.description} class="text-xs text-neutral-400 font-medium line-clamp-2" >{project.data.description}</p>
             </div>
             <div class="flex flex-wrap">
-                {tags.map(tag =>(
-                    <div class="bg-neutral-900 inline-flex items-center rounded-md border border-neutral-700 px-2.5 py-0.5 mx-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground w-fit text-xs min-w-fit">
+                {project.data.tags.map(tag =>(
+                    <div class="bg-neutral-900 inline-flex items-center rounded-md border border-neutral-700 px-2.5 py-0.5 mx-0.5 my-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground w-fit text-xs min-w-fit">
                     {tag}
                 </div>
                 ))}

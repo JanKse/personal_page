@@ -1,23 +1,23 @@
 --- 
-    const {title, id, date, tags} = Astro.props
-    
+const {tought} = Astro.props
+import {formatDate} from '../js/helpers'
 ---
 
-<a href={`/toughts/${id}`}>
+<a href={`/toughts/${tought.id}`}>
     <div class="rounded-xl border border-neutral-700 bg-neutral-800 w-full overflow-hidden text-neutral-100">
         <div class="w-full aspect-video relative overflow-hidden rounded-md">
 
         </div>
         <div class="flex items-center py-4 justify-between px-6">
             <div class="w-[80%]">
-                <h3 title={title} class="font-medium truncate w-[90%]">{title}</h3>
-                <p title={date} class="text-xs text-neutral-400 font-medium line-clamp-2">
-                {date}
+                <h3 title={tought.data.title} class="font-medium truncate w-[90%]">{tought.data.title}</h3>
+                <p title={tought.data.date} class="text-xs text-neutral-400 font-medium line-clamp-2">
+                {formatDate(tought.data.date)}
                 </p>
             </div>
             <div class="flex flex-wrap">
-                {tags.map(tag =>(
-                    <div class="bg-neutral-900 inline-flex items-center rounded-md border border-neutral-700 px-2.5 py-0.5 mx-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground w-fit text-xs min-w-fit">
+                {tought.data.tags.map(tag =>(
+                    <div class="bg-neutral-900 inline-flex items-center rounded-md border border-neutral-700 px-2.5 py-0.5 mx-0.5 my-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground w-fit text-xs min-w-fit">
                     {tag}
                 </div>
                 ))}

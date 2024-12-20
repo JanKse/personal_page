@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToughtsCard from '../components/ToughtsCard.astro';
 import { getCollection } from 'astro:content';
 const allToughts = await getCollection('toughts');
-import {formatDate} from '../js/helpers'
+
 ---
 
 <Layout>
@@ -15,7 +15,7 @@ import {formatDate} from '../js/helpers'
             </div>
            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {allToughts.map(tought => (
-                <ToughtsCard title={tought.data.title} description={tought.data.description} id={tought.id} date={formatDate(tought.data.date)} tags={tought.data.tags}></ToughtsCard>
+                <ToughtsCard tought={tought}></ToughtsCard>
 
             ))}
            </div>

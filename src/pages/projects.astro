@@ -17,7 +17,7 @@ const allProjects = await getCollection('projects');
             </div>
            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {allProjects.map(project => (
-                    <ProjectCard title={project.data.title} description={project.data.description} tags={project.data.tags} id={project.id}></ProjectCard>
+                    <ProjectCard project={project}></ProjectCard>
 
                 ))}
            </div>

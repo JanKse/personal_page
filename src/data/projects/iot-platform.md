@@ -1,6 +1,8 @@
 ---
-title: 'IotPlatform'
+title: 'Iot Platform'
 description: 'bla bla'
+alt: 'bla bla'
+imgPath: "../../assets/iot_platform_img.jpg"
 date: 2024-12-14
 tags: 
     - 'aiohttp'
