@@ -3,6 +3,8 @@ import Sidebar from '../components/Sidebar.astro';
 import FooterNavBar from '../components/FooterNavBar.astro';
 import MobileHeader from '../components/MobileHeader.astro';
 import Footer from '../components/Footer.astro';
+import CVBadge from '../components/CVBadge.astro';
+import LightModeEnable from '../components/LightModeEnable.astro';
 import { ClientRouter } from 'astro:transitions';
 ---
 
@@ -23,6 +25,8 @@ import { ClientRouter } from 'astro:transitions';
 				<MobileHeader/>
 				<div class="flex flex-col w-full relative flex-grow pt-24 mb-24 lg:mb-0">
 					<slot />
+					<LightModeEnable/>
+					<CVBadge/>
 					<Footer/>
 					<FooterNavBar/>
 				</div>
