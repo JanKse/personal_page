@@ -1,6 +1,7 @@
 ---
+import LightModeEnable from '../components/LightModeEnable.astro';
 ---
-<header class="lg:hidden fixed z-50 h-20 w-full bg-neutral-900 top-0 left-0 border-b border-neutral-700 text-neutral-100">
+<header class="lg:hidden fixed z-50 h-20 w-full dark:bg-neutral-800 bg-neutral-100 top-0 left-0 border-b dark:border-neutral-600 border-neutral-300 text-neutral-950 dark:text-neutral-100">
     <div class="mx-auto w-full max-w-[900px] px-4 h-full">
         <div class="flex justify-between h-full items-center">
             <a href="/" class="w-full flex items-center gap-3">
@@ -9,15 +10,11 @@
                 </div>
                 <div class="leading-5 transition-all duration-500 min-w-max opacity-100 h-full block">
                     <p class="font-semibold text-lg">Jan Ksenak</p>
-				    <p class="font-medium text-xs text-neutral-400">Automation Engineer</p>
+				    <p class="font-medium text-xs dark:text-neutral-400 text-neutral-600">Automation Engineer</p>
                 </div>
             </a>
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center space-x-2 bg-neutral-950 backdrop-blur-sm rounded-md py-2 px-2 shadow-lg border border-neutral-700 
-              w-auto">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>              
-            </div>
-            </div>
+            <LightModeEnable />
+            
         </div>
     </div>
 </header>

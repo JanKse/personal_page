@@ -5,18 +5,18 @@ const link  = "/" + title;
 ---
 
 
-<div class="rounded-xl border border-neutral-700 bg-neutral-800 w-full">
+<div class="rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 w-full">
     <div class="p-6 space-y-6 relative overflow-hidden z-20">
-        <div class="size-10 rounded-full bg-neutral-700 border border-neutral-700 flex items-center justify-center text-neutral-100">
+        <div class="size-10 rounded-full dark:bg-neutral-700 bg-neutral-300 border border-neutral-300 dark:border-neutral-600 flex items-center justify-center dark:text-neutral-100 text-neutral-950">
             <slot></slot>
         </div>
         <div>
-            <h3 class="font-medium capitalize text-lg text-neutral-100">{title}</h3>
-            <p class="text-neutral-400 font-medium text-sm">{description}</p>
+            <h3 class="font-medium capitalize text-lg dark:text-neutral-100 text-neutral-950">{title}</h3>
+            <p class="dark:text-neutral-400 text-neutral-500 font-medium text-sm">{description}</p>
         
         </div>
         <a class="block" href={link}>
-            <button class="text-neutral-100 border-neutral-600 bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary border-accent-foreground border text-primary-foreground shadow hover:opacity-[0.64] transition-all duration-300 h-9 px-4 py-2">{buttonText}</button>
+            <button class="dark:text-neutral-100 text-neutral-950 dark:border-neutral-600 border-neutral-300 dark:bg-neutral-700 bg-neutral-200 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50  border hover:opacity-[0.64] h-9 px-4 py-2">{buttonText}</button>
 
         </a>
     </div>

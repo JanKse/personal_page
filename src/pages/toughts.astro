@@ -10,8 +10,8 @@ const allToughts = await getCollection('toughts');
     <div class="flex flex-col w-full relative flex-grow">
         <div class="space-y-10 lg:space-y-16 pb-8">
             <div class="space-y-1">
-                <h1 class="text-4xl lg:text-5xl font-semibold text-neutral-100">Thoughts</h1>
-                <p class="text-neutral-400 font-medium">A Selection of ideas and thoughts to inspire, learn, and create.</p>
+                <h1 class="text-4xl lg:text-5xl font-semibold dark:text-neutral-100 text-neutral-950">Thoughts</h1>
+                <p class="dark:text-neutral-400 text-neutral-500 font-medium">A Selection of ideas and thoughts to inspire, learn, and create.</p>
             </div>
            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {allToughts.map(tought => (

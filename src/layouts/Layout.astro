@@ -9,7 +9,7 @@ import { ClientRouter } from 'astro:transitions';
 ---
 
 <!doctype html>
-<html lang="en" transition:name="root" transition:animate="none">
+<html lang="en" transition:name="root" transition:animate="none" >
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
@@ -17,20 +17,30 @@ import { ClientRouter } from 'astro:transitions';
 		<meta name="generator" content={Astro.generator} />
 		<ClientRouter />
 		<title>Jan Ksenak</title>
+		<script>
+			 import {updateTheme} from '../js/helpers'
+			 // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+			 
+				document.addEventListener('astro:after-swap', updateTheme);
+				
+		</script>
 	</head>
-	<body class="flex h-dvh overflow-hidden font-sans bg-neutral-900 antialiased">
+	<body class="flex h-dvh overflow-hidden font-sans dark:bg-neutral-900 bg-neutral-50  antialiased">
 		<Sidebar/>
 		<main class="w-full overflow-y-auto flex-grow flex flex-col relative">
 			<div class="mx-auto w-full max-w-[900px] px-4 flex-grow flex">
 				<MobileHeader/>
 				<div class="flex flex-col w-full relative flex-grow pt-24 mb-24 lg:mb-0">
 					<slot />
-					<LightModeEnable/>
-					<CVBadge/>
+					<div class="hidden fixed right-12 bottom-8 z-999999999 md:flex md:flex-col">
+						<LightModeEnable/>
+					</div>
+					
+					<!-- <CVBadge/> -->
 					<Footer/>
 					<FooterNavBar/>
 				</div>
-				</div>
+			
 			</div>
 		</main>
 	</body>
