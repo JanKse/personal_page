@@ -18,10 +18,10 @@ import { ClientRouter } from 'astro:transitions';
 		<ClientRouter />
 		<title>Jan Ksenak</title>
 		<script>
-			 import {updateTheme} from '../js/helpers'
+			 import {updateAfterSwap} from '../js/helpers'
 			 // On page load or when changing themes, best to add inline in `head` to avoid FOUC
 			 
-				document.addEventListener('astro:after-swap', updateTheme);
+				document.addEventListener('astro:after-swap', updateAfterSwap);
 				
 		</script>
 	</head>
