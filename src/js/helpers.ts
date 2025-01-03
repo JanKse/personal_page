@@ -1,5 +1,6 @@
 function isActive(pathname: string, currentPath: string){
-    if(pathname == currentPath){
+    
+    if(pathname.split('/')[1] == currentPath){
         return ["active dark:text-neutral-100 text-netrual-950", "dark:bg-neutral-700 bg-neutral-200 border-neutral-300 dark:border-neutral-600"]
     }
     return ["dark:text-neutral-400 text-neutral-600 dark:border-neutral-800  border-neutral-100 dark:hover:text-neutral-50 hover:text-neutral-900"]
@@ -50,7 +51,7 @@ function checkTheme(){
         document.documentElement.classList.add('dark');
         return;
     }
-    document.documentElement.classList.remove('dark')
+    document.documentElement.classList.remove('dark');
     
 }
 
