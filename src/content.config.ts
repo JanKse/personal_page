@@ -11,6 +11,7 @@ const projects = defineCollection({
       description: z.string(),
       alt: z.string(),
       imgPath: image(),
+      gitlab: z.string(),
       date: z.date(),
       tags: z.array(z.string()),
     }),

@@ -1,8 +1,9 @@
 ---
 title: 'Iot Platform'
-description: 'bla bla'
-alt: 'bla bla'
+description: 'Iot Platform for modbus and mqqt device management'
+alt: 'Generated image based on Iot Platform prompt'
 imgPath: "../../assets/iot_platform_img.jpg"
+gitlab: "https://gitlab.com/jan.ksenak/iot_platform"
 date: 2024-12-14
 tags: 
     - 'aiohttp'
