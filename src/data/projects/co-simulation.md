@@ -33,6 +33,8 @@ Mosaik is an open-source framework written in Python that provides an infrastruc
 - Time synchronization management
 - Easy configuration of simulation scenarios
 - Extensibility via modules
+
+![System architecture](./img_co-simulation/comm_desc.png)
 ### Integration of DIgSILENT PowerFactory
 The PowerFactory is connected to the co-simulation via a special adapter that:
 - Manages communication with the PowerFactory API
@@ -40,7 +42,7 @@ The PowerFactory is connected to the co-simulation via a special adapter that:
 - Provides cyclic data exchange with between the components of the simulation environment
 ### PLC Controller
 The control software runs on the AC500 PLC platform and is connected via an adapter that is part of the simulated environment. The adapter communicates with the PLC via the OPC UA protocol. The controller receives measured values from the simulated network and executes control algorithms, then sends control commands back to the PowerFactory. In the process, the OPC UA protocol provides standardized and secure data exchange, offers system scalability, and enables real-time data transfer between components.
-
+![Virtual Commissioning](./img_co-simulation/HIL.png)
 ### Benefits and conclusion
 - The ability to test real control algorithms on a detailed network model, enabling safe verification of functionality before deployment
 - Accurate simulation of dynamic system behaviour thanks to the interconnection of professional tools
