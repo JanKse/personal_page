@@ -6,7 +6,8 @@ imgPath: "../../assets/iot_platform_img.jpg"
 gitlab: "https://gitlab.com/jan.ksenak/iot_platform"
 date: 2024-12-14
 tags: 
-    - 'aiohttp'
+    - 'fastapi'
+    - 'react'
     - 'mongodb'
     - 'postgresql'
     - 'mqqt'
