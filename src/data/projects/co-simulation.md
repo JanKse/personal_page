@@ -16,36 +16,41 @@ tags:
 
 
 
-## Co-simulation Enviroment
-Cooperative simulation (co-simulation) is a modern approach to the simulation of complex systems, where several specialized simulation tools work together to create a coherent model. In this article, we present a implementaion of co-simulation enviroment using the Mosaik framework to link the professional simulation tool DIgSILENT PowerFactory with a ABB AC500 V3 PLC controller via the OPC UA protocol.
+## Co-simulation Environment
+Co-simulation is a methodology for simulating complex systems by coupling multiple specialized simulation tools into a single, coherent model. This project implements a co-simulation environment using the **Mosaik framework** to bridge the professional power system simulator **DIgSILENT PowerFactory** with an **ABB AC500 V3 PLC controller** over the **OPC UA** protocol.
+
 ## System Architecture
-**The system consists of three main components:**
+The system is composed of three core components:
 
-1. **DIgSILENT PowerFactory** - simulates the behaviour of the power grid and represents a controlled system
-2. **PLC controller** - implements the control algorithms and control logic
-3. **Mosaik framework** - orchestrates communication and synchronization between components
+1. **DIgSILENT PowerFactory** — models the electrical behaviour of the power grid and acts as the controlled plant
+2. **ABB AC500 PLC controller** — executes control algorithms and protection logic in real time
+3. **Mosaik framework** — orchestrates time synchronization and data exchange between all components
 
-Communication between components is implemented via the OPC UA protocol, which ensures reliable real-time data exchange.
+Inter-component communication relies on the OPC UA protocol, providing reliable, standards-based data transfer at each simulation step.
 
-### Framework Mosaik
-Mosaik is an open-source framework written in Python that provides an infrastructure for creating co-simulations. Its main advantages include:
-- Flexible linking of different simulation tools
-- Time synchronization management
-- Easy configuration of simulation scenarios
-- Extensibility via modules
+### Mosaik Framework
+Mosaik is an open-source, Python-based co-simulation framework that provides the infrastructure for coupling heterogeneous simulators. Key capabilities include:
+- Flexible adapter-based integration of arbitrary simulation tools
+- Deterministic time-step synchronization across components
+- Declarative scenario configuration
+- Modular, extensible architecture
 
 ![System architecture](./img_co-simulation/comm_desc.png)
-### Integration of DIgSILENT PowerFactory
-The PowerFactory is connected to the co-simulation via a special adapter that:
-- Manages communication with the PowerFactory API
-- Synchronizes simulation time
-- Provides cyclic data exchange with between the components of the simulation environment
-### PLC Controller
-The control software runs on the AC500 PLC platform and is connected via an adapter that is part of the simulated environment. The adapter communicates with the PLC via the OPC UA protocol. The controller receives measured values from the simulated network and executes control algorithms, then sends control commands back to the PowerFactory. In the process, the OPC UA protocol provides standardized and secure data exchange, offers system scalability, and enables real-time data transfer between components.
+
+### DIgSILENT PowerFactory Integration
+PowerFactory is connected to the co-simulation through a dedicated adapter responsible for:
+- Interfacing with the PowerFactory Python API
+- Managing simulation time alignment with the global schedule
+- Handling cyclic read/write data exchange between the grid model and the rest of the environment
+
+### PLC Controller Integration
+The control software runs on the ABB AC500 platform and is linked to the simulation via a custom OPC UA adapter. At each time step, the controller receives measurement values from the simulated grid, executes its control and protection algorithms, and returns setpoints to PowerFactory. The OPC UA protocol ensures standardized, secure, and scalable data transfer between the physical controller and the virtual plant.
+
 ![Virtual Commissioning](./img_co-simulation/HIL.png)
-### Benefits and conclusion
-- The ability to test real control algorithms on a detailed network model, enabling safe verification of functionality before deployment
-- Accurate simulation of dynamic system behaviour thanks to the interconnection of professional tools
-- Flexibility to change configurations or components to facilitate testing of different scenarios
-- Possibility to extend with additional simulation tools according to project needs
+
+### Results & Benefits
+- **Safe validation** — real control algorithms can be tested against a detailed grid model before on-site deployment
+- **High-fidelity simulation** — coupling professional-grade tools produces accurate dynamic system behaviour
+- **Configurability** — network topologies, controller parameters, and fault scenarios can be changed without hardware modifications
+- **Extensibility** — additional simulators or devices can be added to the environment through new Mosaik adapters
 - Detailed study of the behaviour of complex systems in a safe simulated environment
