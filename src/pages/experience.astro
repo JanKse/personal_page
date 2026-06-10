@@ -1,5 +1,6 @@
 ---
 import PageCard from '../components/PageCard.astro';
+import Highlight from '../components/Highlight.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -13,54 +14,63 @@ import Layout from '../layouts/Layout.astro';
         <div class="mx-auto grid gap-8 py-12 lg:gap-12">
             <div class="grid gap-2">
                 <div class="grid gap-2 dark:text-neutral-400 text-neutral-500">
-                    <h3 class="dark:text-neutral-100 text-neutral-950  text-xl font-bold">Siemens</h3>
+                    <h3 class="dark:text-neutral-100 text-neutral-950 text-xl font-bold">Siemens</h3>
                     <p class="">PLC Test Engineer, 2026 - Present</p>
-                    <p>Working as a PLC Test Engineer at Siemens, supporting the firmware team for the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">SIMATIC IM 155-6</span> interface module. Key responsibilities include:</p>
+                    <p>Working as a PLC Test Engineer at Siemens, supporting the firmware team for the <Highlight>SIMATIC IM 155-6</Highlight> interface module. Key responsibilities include:</p>
                     <ul class="list-disc pl-6 dark:text-neutral-400 text-neutral-500">
                         <li class="pb-2">
-                            Designing and building <span class="dark:text-neutral-100 text-neutral-950 font-semibold">hardware test racks</span> for automated testing of PLC modules, ensuring reliable and repeatable test environments.
+                            Built a <Highlight>Python-based automated test framework</Highlight> orchestrating end-to-end firmware validation across self-designed <Highlight>hardware test racks</Highlight>, replacing manual signal-level checks and significantly increasing test coverage.
                         </li>
                         <li class="pb-2">
-                            Developing <span class="dark:text-neutral-100 text-neutral-950 font-semibold">CI/CD pipelines</span> and writing <span class="dark:text-neutral-100 text-neutral-950 font-semibold">integration tests</span> to streamline the firmware validation process alongside manual test execution.
+                            Designed a <Highlight>test results dashboard</Highlight> delivering real-time visualization of test execution, historical trends, and defect analytics, turning raw test data into actionable insights for the firmware team.
                         </li>
                         <li class="pb-2">
-                            Implementing <span class="dark:text-neutral-100 text-neutral-950 font-semibold">AI-driven procedures</span> into the testing workflow to improve efficiency and defect detection.
+                            Developed automated <Highlight>PLC/hardware integration tests</Highlight> validating industrial communication protocols — <Highlight>DCP</Highlight>, <Highlight>SNMP</Highlight>, <Highlight>LLDP</Highlight>, and the full <Highlight>PROFINET stack</Highlight> — for protocol conformance, interoperability, and robustness.
+                        </li>
+                        <li class="pb-2">
+                            Engineered <Highlight>AI-in-the-loop tooling</Highlight> by developing custom <Highlight>MCP (Model Context Protocol) tools</Highlight> that automate firmware uploads, network scanning, log analysis, and test rack troubleshooting.
+                        </li>
+                        <li class="pb-2">
+                            Built and maintained <Highlight>CI/CD pipelines</Highlight> on <Highlight>Azure DevOps</Highlight>, applying <Highlight>DevOps practices</Highlight> to unify automated builds, deployments, and test execution into a single delivery workflow.
+                        </li>
+                        <li class="pb-2">
+                            Configured and commissioned SIMATIC test setups in <Highlight>TIA Portal</Highlight>, working within an <Highlight>Agile (Scrum)</Highlight> team through sprint planning, reviews, and continuous improvement.
                         </li>
                     </ul>
                 </div>
             </div>
             <div class="grid gap-2">
                 <div class="grid gap-2 dark:text-neutral-400 text-neutral-500">
-                    <h3 class="dark:text-neutral-100 text-neutral-950  text-xl font-bold">ABB</h3>
+                    <h3 class="dark:text-neutral-100 text-neutral-950 text-xl font-bold">ABB</h3>
                     <p class="">Automation Project Engineer, 2022 - 2025</p>
-                    <p>I work as an Automation Engineer at ABB, where I have contributed to various projects. My role involves designing and implementing automation solutions. Several interesting projects: </p>
+                    <p>Worked as an Automation Engineer at ABB, where I contributed to a range of projects, designing and implementing automation solutions. Several highlights: </p>
                     <ul class="list-disc pl-6 dark:text-neutral-400 text-neutral-500">
                         <li class="pb-2">
                             <strong>Karlstads Energi CSK Substation, Sweden: </strong>
-                            This project involves integrating <span class="dark:text-neutral-100 text-neutral-950 font-semibold">ABB REX high-voltage protection relays</span> into the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">ABB 800xA distributed control system</span> using the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">IEC 61850 communication standard</span>. The implementation includes developing control logic and <span class="dark:text-neutral-100 text-neutral-950 font-semibold">operator interface screens</span> for monitoring protection functions, <span class="dark:text-neutral-100 text-neutral-950 font-semibold">alarm management</span>, and system diagnostics. The project encompasses <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Factory Acceptance Testing (FAT) procedures</span> to validate communication protocols, control algorithms, and visualization displays before final <span class="dark:text-neutral-100 text-neutral-950 font-semibold">system deployment and commissioning</span> at the operational site.
+                            Integrated <Highlight>ABB REX high-voltage protection relays</Highlight> into the <Highlight>ABB 800xA distributed control system</Highlight> using the <Highlight>IEC 61850 communication standard</Highlight>. The implementation included developing control logic and <Highlight>operator interface screens</Highlight> for monitoring protection functions, <Highlight>alarm management</Highlight>, and system diagnostics. The project encompassed <Highlight>Factory Acceptance Testing (FAT) procedures</Highlight> to validate communication protocols, control algorithms, and visualization displays before final <Highlight>system deployment and commissioning</Highlight> at the operational site.
                         </li>
                         <li class="pb-2">
                             <strong>Egatrol X R&D, Switzerland: </strong>
-                            Collaborating on the development of a <span class="dark:text-neutral-100 text-neutral-950 font-semibold">C#</span> scripting tool 
-                            for automating the conversion of <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Advant system</span> source files for gas turbines into <span class="dark:text-neutral-100 text-neutral-950 font-semibold">800xA-compatible</span> formats. 
+                            Collaborated on the development of a <Highlight>C#</Highlight> scripting tool 
+                            for automating the conversion of <Highlight>Advant system</Highlight> source files for gas turbines into <Highlight>800xA-compatible</Highlight> formats. 
                             Key contributions included conversion logic, converting HMI 
-                            configurations, and validating the control logic using a <span class="dark:text-neutral-100 text-neutral-950 font-semibold">digital twin</span> of the gas turbine created in 3KeyMaster.
+                            configurations, and validating the control logic using a <Highlight>digital twin</Highlight> of the gas turbine created in 3KeyMaster.
                         </li>
                         <li class="pb-2">
                             <strong>Hadeed Bar Mill-2 Load Center Replacement, Saudi Arabia: </strong>
-                            Designed and programmed a <span class="dark:text-neutral-100 text-neutral-950 font-semibold">control system for 0.6kV distribution networks</span>, integrating protection relays via <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Modbus TCP/IP protocol</span>. Responsibilities covered <span class="dark:text-neutral-100 text-neutral-950 font-semibold">protection device control, Automatic Transfer Switch (ATS) logic, and HMI development</span> for operator interfaces. Led the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Factory Acceptance Testing (FAT)</span> phase to validate all control scenarios prior to shipment. Traveled on-site to Saudi Arabia for the final <span class="dark:text-neutral-100 text-neutral-950 font-semibold">commissioning, which was completed successfully</span>, bringing the entire load center into full operation.
+                            Designed and programmed a <Highlight>control system for 0.6kV distribution networks</Highlight>, integrating protection relays via <Highlight>Modbus TCP/IP protocol</Highlight>. Responsibilities covered <Highlight>protection device control, Automatic Transfer Switch (ATS) logic, and HMI development</Highlight> for operator interfaces. Led the <Highlight>Factory Acceptance Testing (FAT)</Highlight> phase to validate all control scenarios prior to shipment. Traveled on-site to Saudi Arabia for the final <Highlight>commissioning, which was completed successfully</Highlight>, bringing the entire load center into full operation.
                         </li>
                         <li class="pb-2">
                             <strong>CALW - Water Distribution System, Germany: </strong>
-                            Developing control systems for water distribution and purification, focusing on <span class="dark:text-neutral-100 text-neutral-950 font-semibold">AC500</span> software development, <span class="dark:text-neutral-100 text-neutral-950 font-semibold">HMI design</span>, and <span class="dark:text-neutral-100 text-neutral-950 font-semibold">S+ SCADA</span> engineering. Involved in programming control logic, creating operator interfaces, and implementing SCADA system. 
+                            Developed control systems for water distribution and purification, focusing on <Highlight>AC500</Highlight> software development, <Highlight>HMI design</Highlight>, and <Highlight>S+ SCADA</Highlight> engineering. Programmed control logic, created operator interfaces, and implemented the SCADA system. 
                         </li>
                         <li class="pb-2">
                             <strong>Avantium - Power Factor Compensation, Netherlands: </strong>
-                            Programming the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">AC500</span> controller for compensation network in power distribution systems, including creation of <span class="dark:text-neutral-100 text-neutral-950 font-semibold">OPC UA</span> communication and interfacing with <span class="dark:text-neutral-100 text-neutral-950 font-semibold">DigSilent PowerFactory</span> simulation software. Simulating distribution networks and performing co-simulation with the AC500 controller based on <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Mosaik framework</span>, ensuring seamless integration and accurate power modeling. 
+                            Programmed the <Highlight>AC500</Highlight> controller for a compensation network in power distribution systems, including creation of <Highlight>OPC UA</Highlight> communication and interfacing with <Highlight>DigSilent PowerFactory</Highlight> simulation software. Simulated distribution networks and performed co-simulation with the AC500 controller based on the <Highlight>Mosaik framework</Highlight>, ensuring seamless integration and accurate power modeling. 
                         </li>
                         <li class="pb-2">
                             <strong>Northvolt Ett. - Battery Production, Sweden: </strong>
-                            AC800M SW and SCADA development. <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Commissioning</span>. IO-Checks and Loop-checks. 
+                            AC800M SW and SCADA development. <Highlight>Commissioning</Highlight>. IO-Checks and Loop-checks. 
                         </li>
                     </ul>
                 </div>
@@ -71,7 +81,7 @@ import Layout from '../layouts/Layout.astro';
                     <p class="">Student Software Engineer, 2021 - 2022</p>
                     <ul class="list-disc pl-6 dark:text-neutral-400 text-neutral-500">
                         <li class="pb-2">
-                            <strong>Kredit Towers: </strong> Design and programming <span class="dark:text-neutral-100 text-neutral-950 font-semibold">HMI</span> using <span class="dark:text-neutral-100 text-neutral-950 font-semibold">B&R MappView</span> for automation warehouse.
+                            <strong>Kredit Towers: </strong> Designed and programmed <Highlight>HMI</Highlight> using <Highlight>B&R MappView</Highlight> for an automated warehouse.
                         </li>
                     </ul>
                 </div>
