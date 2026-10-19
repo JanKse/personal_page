@@ -1,12 +1,121 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Highlight from '../components/Highlight.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
 
+const services = [
+    {
+        title: 'FAT/SAT Test Procedure Packages',
+        summary: 'Ready-to-run Factory & Site Acceptance Test procedures from your I/O list, functional spec, or P&ID.',
+        deliverables: [
+            'Structured test procedures and checklists (Excel/Word)',
+            'Protocol and communication test cases',
+            'Sign-off-ready documentation',
+        ],
+        audience: 'System integrators and panel builders without a dedicated test engineer.',
+        icon: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>',
+    },
+    {
+        title: 'Industrial Protocol Troubleshooting',
+        summary: 'Send a packet capture (PCAP) and logs from a Modbus, OPC UA, MQTT, PROFINET, or IEC 61850 issue — get a written diagnosis within 48 hours.',
+        deliverables: [
+            'Root-cause analysis',
+            'Annotated findings',
+            'Concrete fix recommendations',
+        ],
+        audience: 'Integrators, OEM service teams, and solar/heat-pump installers stuck on a comms problem.',
+        icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
+    },
+    {
+        title: 'Legacy PLC Code Documentation & Audit',
+        summary: 'Turn undocumented PLC code (IEC 61131 — ST/LD/FBD) into clear, maintainable documentation.',
+        deliverables: [
+            'Readable function descriptions',
+            'An I/O map',
+            'A risk list',
+            'Modernization recommendations',
+        ],
+        audience: 'Plant maintenance teams and factories that inherited undocumented control code.',
+        icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>',
+    },
+];
+
+const steps = [
+    { title: 'Share your files', text: 'Send your I/O list, functional spec, P&ID, PLC project, or packet captures and logs.' },
+    { title: 'AI-assisted analysis + engineering review', text: 'AI tooling speeds up the heavy lifting; an experienced automation engineer verifies every result.' },
+    { title: 'Get your deliverables', text: 'Actionable, sign-off-ready documents you can use straight away.' },
+];
 ---
 
-<Layout title="Services" description="Services offered by Jan Ksenak, SW Automation Engineer – coming soon.">
-    <div class="flex flex-grow flex-col items-center justify-center w-full text-center gap-4">
-        <h1 class="text-4xl lg:text-5xl font-semibold w-full text-center dark:text-neutral-100 text-neutral-950">Services</h1>
-        <p class="font-medium dark:text-neutral-400 text-neutral-500">This page is coming soon. In the meantime, feel free to get in touch.</p>
-        <a href="/contact" class="dark:text-neutral-100 text-neutral-950 dark:border-neutral-600 border-neutral-300 dark:bg-neutral-700 bg-neutral-200 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium border hover:opacity-[0.64] h-9 px-4 py-2">Contact me</a>
+<Layout title="Services" description="Industrial test & commissioning automation with AI built in: FAT/SAT test procedure packages, industrial protocol troubleshooting (Modbus, OPC UA, MQTT, PROFINET, IEC 61850), and legacy PLC code documentation & audit.">
+    <div class="flex flex-col w-full relative flex-grow">
+        <div class="space-y-10 lg:space-y-16 pb-8 text-left dark:text-neutral-100 text-neutral-950">
+            <section class="space-y-4">
+                <h1 class="text-4xl lg:text-5xl font-semibold">Services</h1>
+                <p class="text-xl md:text-2xl font-medium dark:text-neutral-300 text-neutral-700 text-pretty">Industrial test &amp; commissioning automation — with AI built in.</p>
+                <p class="max-w-[700px] md:text-lg dark:text-neutral-400 text-neutral-500 text-pretty">
+                    I'm an automation engineer who has actually commissioned the systems — <Highlight>ABB 800xA</Highlight>, <Highlight>AC500</Highlight>, <Highlight>IEC 61850</Highlight> substations, <Highlight>PROFINET</Highlight>/<Highlight>Modbus</Highlight>/<Highlight>OPC UA</Highlight>, FAT and on-site commissioning — and I'm now building AI-assisted tooling for test automation. I help integrators and device makers test, document, and de-risk industrial systems faster.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/contact" class="dark:text-neutral-100 text-neutral-950 border-neutral-300 dark:border-neutral-600 bg-neutral-200 dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
+                    <CopyEmailButton />
+                </div>
+            </section>
+
+            <section class="space-y-5" aria-labelledby="offerings">
+                <h2 id="offerings" class="font-medium text-lg">What I offer</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {services.map(service => (
+                        <article class="rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 w-full flex flex-col">
+                            <div class="p-6 space-y-5 flex flex-col flex-grow">
+                                <div class="size-10 shrink-0 rounded-full dark:bg-neutral-700 bg-neutral-300 border border-neutral-300 dark:border-neutral-600 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={service.icon} />
+                                </div>
+                                <div class="space-y-2">
+                                    <h3 class="font-medium text-lg">{service.title}</h3>
+                                    <p class="dark:text-neutral-400 text-neutral-500 font-medium text-sm">{service.summary}</p>
+                                </div>
+                                <div class="space-y-2 flex-grow">
+                                    <h4 class="text-sm font-semibold">What you get</h4>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm dark:text-neutral-400 text-neutral-500">
+                                        {service.deliverables.map(item => <li>{item}</li>)}
+                                    </ul>
+                                </div>
+                                <p class="text-sm border-t dark:border-neutral-600 border-neutral-300 pt-4 dark:text-neutral-400 text-neutral-500">
+                                    <span class="font-semibold dark:text-neutral-100 text-neutral-950">For:</span> {service.audience}
+                                </p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section class="space-y-5" aria-labelledby="how-it-works">
+                <div class="space-y-1">
+                    <h2 id="how-it-works" class="font-medium text-lg">How it works</h2>
+                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">AI accelerates the work — an experienced engineer verifies every result.</p>
+                </div>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {steps.map((step, i) => (
+                        <li class="border dark:border-neutral-600 border-neutral-300 p-6 rounded-md space-y-3">
+                            <div class="size-8 rounded-md dark:bg-neutral-800 bg-neutral-300 flex items-center justify-center font-semibold text-sm">{i + 1}</div>
+                            <h3 class="font-medium">{step.title}</h3>
+                            <p class="text-sm dark:text-neutral-400 text-neutral-500">{step.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section class="rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 p-6 space-y-4" aria-labelledby="cta">
+                <div class="space-y-1">
+                    <h2 id="cta" class="font-medium text-lg">Have a project in mind?</h2>
+                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">Tell me about your system and what you need — get in touch for a quote.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/contact" class="dark:text-neutral-100 text-neutral-950 border-neutral-300 dark:border-neutral-600 bg-neutral-200 dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
+                    <CopyEmailButton />
+                </div>
+            </section>
+        </div>
     </div>
 </Layout>

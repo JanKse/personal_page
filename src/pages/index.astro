@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageCard from '../components/PageCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ThoughtsSmallCard from '../components/ThoughtsSmallCard.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
 import { getCollection } from 'astro:content';
 import {sortByDate} from '../js/helpers'
 const allProjects = await getCollection('projects');
@@ -26,10 +27,7 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
                 <a href="/about">
                     <button class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">About</button>
                 </a>
-                <button id="copy_email" class="border-neutral-300 dark:border-neutral-600 dark:bg-neutral-900 bg-neutral-50 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border  hover:opacity-[0.64] h-9 px-4 py-2 gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span data-label>Email</span>
-                </button>
+                <CopyEmailButton />
             </div>
         </div>
         <div class="space-y-5">
@@ -65,40 +63,5 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
         </div>
     </div>
 
-<script>
-    const EMAIL = "jan.ksenak@gmail.com";
 
-    function setLabel(button: HTMLElement, text: string) {
-        const label = button.querySelector("[data-label]");
-        if (label) label.textContent = text;
-    }
-
-    function showFallback(button: HTMLElement) {
-        setLabel(button, EMAIL);
-        window.location.href = `mailto:${EMAIL}`;
-    }
-
-    function initCopyEmail() {
-        const button = document.querySelector<HTMLElement>("#copy_email");
-        if (!button || button.dataset.bound) return;
-        button.dataset.bound = "true";
-
-        button.addEventListener("click", async () => {
-            if (!navigator.clipboard?.writeText) {
-                showFallback(button);
-                return;
-            }
-            try {
-                await navigator.clipboard.writeText(EMAIL);
-                setLabel(button, "Copied!");
-                setTimeout(() => setLabel(button, "Email"), 1000);
-            } catch (err) {
-                console.error("Could not copy email address: ", err);
-                showFallback(button);
-            }
-        });
-    }
-
-    document.addEventListener("astro:page-load", initCopyEmail);
-</script>
 </Layout>
