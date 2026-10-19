@@ -1,0 +1,2 @@
+/toughts      /thoughts         301
+/toughts/*    /thoughts/:splat  301

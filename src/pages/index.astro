@@ -2,39 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import PageCard from '../components/PageCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ThoughtsSmallCard from '../components/ThoughtsSmallCard.astro';
 import { getCollection } from 'astro:content';
 import {sortByDate} from '../js/helpers'
 const allProjects = await getCollection('projects');
 
 const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,2)
+const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,3)
 
 ---
 
-<script>
-    const copy_button = document.querySelector("#copy_email");
-    const email = "jan.ksenak@gmail.com";
-  
-
-    copy_button?.addEventListener('click',()=>{
-        
-        navigator.clipboard.writeText(email).then(function(){
-            const txt = document.createTextNode("Copied!");
-            const txt2 = document.createTextNode("Email");
-            copy_button.replaceChild(txt, copy_button.lastChild)
-            setTimeout(() => {
-                copy_button.replaceChild(txt2, copy_button.lastChild)
-            }, 1000);
-            
-
-        }, function(err) {
-            console.error('Async: Could not copy text: ', err);
-        }
-    )})
-
-</script>
-
-
-<Layout>
+<Layout description="Jan Ksenak – SW Automation Engineer from the Czech Republic building test automation frameworks, CI/CD pipelines and industrial automation software.">
    
     <div class="space-y-8">
         <div class="space-y-5">
@@ -50,8 +28,9 @@ const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date
                 </a>
                 <button id="copy_email" class="border-neutral-300 dark:border-neutral-600 dark:bg-neutral-900 bg-neutral-50 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border  hover:opacity-[0.64] h-9 px-4 py-2 gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    Email
+                    <span data-label>Email</span>
                 </button>
+            </div>
         </div>
         <div class="space-y-5">
             <h3 class="font-medium text-lg dark:text-neutral-100 text-neutral-950">New drops</h3>
@@ -66,18 +45,60 @@ const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date
             <div class="h-full">
                 <div class="p-6">
                     <h3 class="font-medium text-lg">Thoughts</h3>
-                    <p class="font-medium text-sm dark:text-neutral-400 text-neutral-500">Coming soon — sharing experiences and knowledge on system design & tech.</p>
+                    {latestThoughts.length > 0 ? (
+                        <div class="mt-3 -mx-2 flex flex-col gap-1">
+                            {latestThoughts.map(thought => <ThoughtsSmallCard thought={thought} />)}
+                        </div>
+                    ) : (
+                        <p class="font-medium text-sm dark:text-neutral-400 text-neutral-500">Coming soon — sharing experiences and knowledge on system design & tech.</p>
+                    )}
                 </div>
             </div>
         </div>
         <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <PageCard title="toughts" description="Dive into my quick thoughts." buttonText="View Feed">
+            <PageCard title="thoughts" description="Dive into my quick thoughts." buttonText="View Feed">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
             </PageCard>
-            <PageCard title="projects" description="Explore my diverse projects in web development and beyond." buttonText="View Projects">
+            <PageCard title="projects" description="Explore my projects in test automation, industrial automation and software engineering." buttonText="View Projects">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
             </PageCard>        
         </div>
     </div>
 
+<script>
+    const EMAIL = "jan.ksenak@gmail.com";
+
+    function setLabel(button: HTMLElement, text: string) {
+        const label = button.querySelector("[data-label]");
+        if (label) label.textContent = text;
+    }
+
+    function showFallback(button: HTMLElement) {
+        setLabel(button, EMAIL);
+        window.location.href = `mailto:${EMAIL}`;
+    }
+
+    function initCopyEmail() {
+        const button = document.querySelector<HTMLElement>("#copy_email");
+        if (!button || button.dataset.bound) return;
+        button.dataset.bound = "true";
+
+        button.addEventListener("click", async () => {
+            if (!navigator.clipboard?.writeText) {
+                showFallback(button);
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(EMAIL);
+                setLabel(button, "Copied!");
+                setTimeout(() => setLabel(button, "Email"), 1000);
+            } catch (err) {
+                console.error("Could not copy email address: ", err);
+                showFallback(button);
+            }
+        });
+    }
+
+    document.addEventListener("astro:page-load", initCopyEmail);
+</script>
 </Layout>

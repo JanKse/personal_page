@@ -17,10 +17,16 @@ const projects = defineCollection({
     }),
 });
 
-const toughts = defineCollection({
+const thoughts = defineCollection({
     // Load data from Markdown files on disk
-    loader: glob({ pattern: "**/*.md", base: "./src/data/toughts" })
+    loader: glob({ pattern: "**/*.md", base: "./src/data/thoughts" }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string(),
+      date: z.date(),
+      tags: z.array(z.string()).default([]),
+    }),
   });
 
 
-  export const collections = {toughts, projects}
+  export const collections = {thoughts, projects}

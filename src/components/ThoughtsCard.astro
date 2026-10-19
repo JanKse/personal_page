@@ -1,0 +1,25 @@
+--- 
+const {thought} = Astro.props
+import {formatDate} from '../js/helpers'
+---
+
+<a href={`/thoughts/${thought.id}`}>
+    <div class="rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 w-full overflow-hidden dark:text-neutral-100 text-neutral-950 hover:opacity-[0.84]">
+        <div class="flex flex-col gap-2 items-center py-4 justify-between px-6">
+            <div class="w-full">
+                <h3 title={thought.data.title} class="font-medium truncate w-[90%]">{thought.data.title}</h3>
+                <p class="text-xs dark:text-neutral-400 text-neutral-600 font-medium">
+                    <time datetime={thought.data.date.toISOString()}>{formatDate(thought.data.date)}</time>
+                </p>
+                <p title={thought.data.description} class="text-sm dark:text-neutral-400 text-neutral-600 font-medium line-clamp-2 mt-2">{thought.data.description}</p>
+            </div>
+            <div class="flex flex-wrap flex-row w-full">
+                {thought.data.tags.map(tag =>(
+                    <div class="dark:bg-neutral-900 bg-neutral-200 inline-flex items-center rounded-md border border-neutral-300 dark:border-neutral-600 px-2.5 py-0.5 mx-0.5 my-0.5 font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 w-fit text-xs min-w-fit">
+                    {tag}
+                </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</a>

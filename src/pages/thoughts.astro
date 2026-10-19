@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThoughtsCard from '../components/ThoughtsCard.astro';
+import { getCollection } from 'astro:content';
+import { sortByDate } from '../js/helpers';
+
+const thoughts = (await getCollection('thoughts')).sort((a, b) => sortByDate(a.data.date, b.data.date));
+---
+
+<Layout title="Thoughts" description="Quick thoughts, notes and guides by Jan Ksenak on software engineering, test automation and tooling.">
+    <div class="flex flex-col w-full relative flex-grow">
+        <div class="space-y-10 lg:space-y-16">
+            <div class="space-y-1">
+                <h1 class="text-4xl lg:text-5xl font-semibold dark:text-neutral-100 text-neutral-950">Thoughts</h1>
+                <p class="font-medium dark:text-neutral-400 text-neutral-500">Notes and quick guides on software engineering, automation and tooling.</p>
+            </div>
+            {thoughts.length > 0 ? (
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {thoughts.map(thought => <ThoughtsCard thought={thought} />)}
+                </div>
+            ) : (
+                <p class="font-medium dark:text-neutral-400 text-neutral-500">No posts yet — coming soon.</p>
+            )}
+        </div>
+    </div>
+</Layout>
