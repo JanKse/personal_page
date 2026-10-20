@@ -31,17 +31,19 @@ Points 1–3 are the three preconditions every software team already relies on. 
 ## 2. The mental model: PLC code as a software artifact
 
 ```
-   Engineer (CODESYS 4)              GitHub                       CI runner (self-hosted)
-   ──────────────────                ──────                       ───────────────────────
-   edit ST in .fbslib      push /    ┌─────────────┐   triggers   ┌──────────────────────┐
-   folder of text files ─────────▶   │ Pull Request │ ──────────▶ │ GitHub Actions job   │
-                            PR        └─────────────┘              │ 1. c4-cli restore    │
-                                            ▲                      │ 2. c4-cli build      │
-                                            │  status check        │ 3. c4-cli library    │
-                                            │  (pass / fail)       │    save-compiled     │
-                                            └──────────────────────│ 4. upload artifact   │
-                                                                   └──────────────────────┘
-   PASS → merge allowed                                            FAIL → red check, blocked
+ Engineer (CODESYS 4)
+   edits ST → folder of text files (.fbslib)
+        │
+        │ git push → Pull Request
+        ▼
+ GitHub  ──triggers──▶  CI runner (self-hosted)
+   PR                     1. c4-cli restore
+   ▲                      2. c4-cli build
+   │ status check         3. library save-compiled
+   │ (pass / fail)        4. upload artifact
+   └───────────────────────────┘
+ PASS → merge allowed
+ FAIL → red check, merge blocked
 ```
 
 The key realisation: **a bad build fails like bad code** — at the pull request, in the office, not during commissioning at the machine.
@@ -158,9 +160,12 @@ Semantic versioning is built into CODESYS 4's dependency model, so wire releases
 Flow:
 
 ```
- git tag v1.2.0  ──▶  push tag  ──▶  build job (compile + pack)  ──▶  release job
-                                                                      attaches .compiled-library
-                                                                      + .library to the GitHub Release
+ git tag v1.2.0
+   └▶ push tag
+        └▶ build job (compile + pack)
+             └▶ release job
+                 attaches .compiled-library
+                 + .library to the GitHub Release
 ```
 
 Now "cutting a release" of a PLC library is one `git tag` — the same muscle memory as any software project.
@@ -316,12 +321,13 @@ A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some 
 ### Runtime-in-CI flow
 
 ```
- c4-cli bootapp compile ─▶ start Virtual Control (container) ─▶ load + COLD reset
- (test runner = active app)                                        │ test task runs once
-                                                                   ▼
-                                       ST assertions write JUnit  /data/results.xml  (CAA File)
-                                                                   │
-                     CI reads results.xml ─▶ GitHub Actions pass/fail ─▶ gate the PR
+ c4-cli bootapp compile
+   └▶ start Virtual Control (container)
+        └▶ load + COLD reset → test task runs once
+             └▶ ST assertions write JUnit
+                /data/results.xml  (CAA File)
+                  └▶ CI reads results.xml
+                       └▶ pass/fail → gate the PR
 ```
 
 ### The GitHub Actions job
@@ -369,10 +375,11 @@ A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some 
 The runtime writes `results.xml` *inside the container*. To use it, you need it on the runner filesystem and then published. The data path:
 
 ```
- ST (FB_JUnitWriter) ─▶ /data/results.xml   (inside the container)
-          │  volume mount  -v $WORKSPACE/data:/data
-          ▼
- $WORKSPACE/data/results.xml   (on the runner)  ─▶  artifact "drop" + test report
+ ST (FB_JUnitWriter)
+   └▶ /data/results.xml   (inside the container)
+        via volume mount  -v $WORKSPACE/data:/data
+   └▶ $WORKSPACE/data/results.xml   (on the runner)
+        └▶ artifact "drop" + test report
 ```
 
 With the `-v .../data:/data` mount above, the file appears on the runner by itself — no copy needed. Without a mount, pull it out with `docker cp`:
@@ -452,11 +459,13 @@ So today CI/CD for CODESYS 4 is strongest for **library development and small Mo
 You don't have to choose. Write and test in CODESYS 3, build in the CODESYS 4 pipeline:
 
 ```
-   CODESYS 3 (desktop)                 Git                 CODESYS 4 pipeline (CI)
-   ──────────────────                  ───                 ───────────────────────
-   author + Test Manager    commit     main       build   c4-cli restore / build /
-   unit tests + static  ──────────▶  (text  ──────────▶   save-compiled / pack
-   analysis locally                  files)               → artifact + release
+ CODESYS 3 (desktop)
+   author + tests + static analysis (rich tooling)
+        │ commit (text files)
+        ▼
+ CODESYS 4 pipeline (CI)
+   c4-cli restore / build / save-compiled / pack
+        └▶ artifact + release
 ```
 
 - **Humans + rich tooling** (static analysis, commissioning) stay in CODESYS 3.
