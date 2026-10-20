@@ -364,6 +364,61 @@ A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some 
 
 > The container image name is illustrative — CODESYS ships `Virtual Control for Linux SL`, which you package as the runner's test runtime. `c4-cli` already provides `controller login/logout` and `reset`, so the deploy-and-run step is native.
 
+### Getting the JUnit XML out as a pipeline drop
+
+The runtime writes `results.xml` *inside the container*. To use it, you need it on the runner filesystem and then published. The data path:
+
+```
+ ST (FB_JUnitWriter) ─▶ /data/results.xml   (inside the container)
+          │  volume mount  -v $WORKSPACE/data:/data
+          ▼
+ $WORKSPACE/data/results.xml   (on the runner)  ─▶  artifact "drop" + test report
+```
+
+With the `-v .../data:/data` mount above, the file appears on the runner by itself — no copy needed. Without a mount, pull it out with `docker cp`:
+
+```yaml
+      # fallback when not using a volume mount
+      - name: Copy results out of the container
+        if: always()
+        run: |
+          mkdir -p data
+          docker cp vctl:/data/results.xml data/results.xml
+
+      # the DROP: a downloadable artifact on the run page
+      - name: Upload JUnit as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: data/results.xml
+```
+
+Two things matter here:
+
+- **`if: always()`** on both the copy and the uploads — you want the results *especially* when tests fail, otherwise the drop never gets published.
+- **Timing** — the runtime runs asynchronously, so don't read the file immediately. `wait-for-file.sh` polls until it exists and is non-empty (with a timeout); alternatively have `FB_JUnitWriter` also write a `done.flag` sentinel and wait on that.
+
+On **Azure DevOps** the same two outputs are `PublishTestResults@2` (the gate/report) and `PublishPipelineArtifact@1` (the actual "drop"):
+
+```yaml
+  - script: docker cp vctl:/data/results.xml $(Build.ArtifactStagingDirectory)/results.xml
+    displayName: Collect JUnit
+    condition: always()
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '$(Build.ArtifactStagingDirectory)/results.xml'
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)'
+      artifact: 'drop'
+```
+
+So you end up with both surfaces: a **human-readable pass/fail report** that gates the PR, and a **downloadable `results.xml` drop** attached to the run for archiving or audit.
+
 ### Compile gate vs behavioral gate
 
 | Gate | Tool | Proves |
