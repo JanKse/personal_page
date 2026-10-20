@@ -55,13 +55,13 @@ The key realisation: **a bad build fails like bad code** — at the pull request
 ```
 my-st-library/
 ├─ src/
-│  └─ MyLib.fbslib/            # the CODESYS 4 library (folder of text files)
-│     ├─ Libraries.json        # declared dependencies (ranges)
-│     ├─ Libraries.lock.json   # resolved exact versions + SHA384
+│  └─ MyLib.fbslib/          # CODESYS 4 library (text files)
+│     ├─ Libraries.json      # declared deps (version ranges)
+│     ├─ Libraries.lock.json # resolved versions + SHA384
 │     └─ ... POUs as text ...
 ├─ .github/
 │  └─ workflows/
-│     └─ build.yml             # the pipeline below
+│     └─ build.yml           # the pipeline below
 ├─ CHANGELOG.md
 └─ README.md
 ```
@@ -352,7 +352,8 @@ A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some 
       - name: Deploy & run tests
         run: |
           c4-cli controller login  --target vctl
-          c4-cli controller reset  --target vctl   # cold start → tests run, results.xml written
+          # cold start → tests run, results.xml written
+          c4-cli controller reset  --target vctl
           c4-cli controller logout --target vctl
 
       - name: Wait for results file
