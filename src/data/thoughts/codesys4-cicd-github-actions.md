@@ -423,4 +423,4 @@ The same discipline — *config/code as a versioned artifact behind an automated
 
 ---
 
-*Notes for publishing: self-hosted runner because `c4-cli` must be installed; license-free build until end of 2028; CODESYS 4 releases every 6–8 weeks with no patches, so pin your runner's CODESYS 4 version and plan upgrades. Credit Simon Adamek's "CODESYS 4: The Web-Based IEC 61131-3 IDE" for the CODESYS 4 feature breakdown.*
+*Credit: CODESYS 4 feature breakdown based on Simon Adamek's "CODESYS 4: The Web-Based IEC 61131-3 IDE."*
