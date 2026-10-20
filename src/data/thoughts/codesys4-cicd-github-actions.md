@@ -10,21 +10,21 @@ tags:
     - 'IEC 61131-3'
 ---
 
-> Context: CODESYS 4 (released Sep 2026) turns a PLC project into a **folder of text files** with a **command-line tool, `c4-cli`**. That is the missing piece that lets PLC code live in a real CI/CD pipeline — not through fragile scripting add-ons, but natively. This article connects that change to a concrete GitHub Actions setup.
+> Context: CODESYS 4 shipped in September 2026. Everyone talks about the browser UI, but the part that caught my eye is that a PLC project is now a folder of text files with a CLI called `c4-cli`. That's the piece we were always missing to put PLC code in a real pipeline, without fragile export scripts or bolt-on tooling. Below is how I'd wire it up with GitHub Actions.
 
 ---
 
 ## 1. Why this is a big deal for PLC people
 
-For decades a PLC project was one binary blob. You could put it in Git, but you couldn't *diff* it, *review* it, or *build* it on a server. "Version control" meant `machine_final_v3_REALLY_final.project` in a shared folder.
+For most of my career a PLC project was one binary blob. Sure, you could drop it in Git, but you couldn't *diff* it, *review* it, or *build* it on a server. Be honest: "version control" usually meant `machine_final_v3_REALLY_final.project` sitting in a shared folder.
 
-CODESYS 4 changes three things that matter for automation (summarised from Simon Adamek's CODESYS 4 breakdown):
+CODESYS 4 changes three things that actually matter here (I'm leaning on Simon Adamek's CODESYS 4 breakdown for the specifics):
 
-1. **The project is a folder of text files** — `.fbslib` (libraries), `.fbsdev` (device projects), `.fbsws` (workspaces); JSON/XML/plain text inside. Git diffs them like source code.
-2. **Deterministic dependencies** — `Libraries.json` (version ranges like `3.5.*`) + `Libraries.lock.json` (exact resolved versions + SHA384). The build server uses *exactly* the libraries your laptop used.
-3. **A real CLI, `c4-cli`** — build a compiled library, pack a source archive, or compile a boot application **with no IDE and no license on the build machine** (free until end of 2028).
+1. **The project is a folder of text files.** `.fbslib` (libraries), `.fbsdev` (device projects), `.fbsws` (workspaces); JSON/XML/plain text inside. Git diffs them like source code.
+2. **Deterministic dependencies.** `Libraries.json` (version ranges like `3.5.*`) plus `Libraries.lock.json` (exact resolved versions + SHA384). The build server uses *exactly* the libraries your laptop used.
+3. **A real CLI, `c4-cli`.** Build a compiled library, pack a source archive, or compile a boot application with no IDE and no license on the build machine (free until end of 2028).
 
-Points 1–3 are the three preconditions every software team already relies on. Now PLC code gets them too.
+None of this is new to a software team; it's table stakes there. The news is that PLC code finally gets it too.
 
 ---
 
@@ -46,7 +46,7 @@ Points 1–3 are the three preconditions every software team already relies on. 
  FAIL → red check, merge blocked
 ```
 
-The key realisation: **a bad build fails like bad code** — at the pull request, in the office, not during commissioning at the machine.
+The point: a broken build now fails the way broken code does — on the pull request, at your desk, instead of at the machine during commissioning.
 
 ---
 
@@ -81,7 +81,7 @@ Because everything under `src/` is text, a reviewer sees a real diff on a PR:
 
 ## 4. A concrete GitHub Actions workflow
 
-`c4-cli` is a native tool, so the pipeline is just shell steps. The one real constraint: `c4-cli` must be installed on the runner, so you use a **self-hosted runner** (a small Windows or Linux box / VM with CODESYS 4 installed). No CODESYS license is needed for the build until 2028.
+`c4-cli` is a native tool, so the pipeline is really just shell steps. The one catch: `c4-cli` has to be installed on the runner, so you run a **self-hosted runner** — a small Windows or Linux box / VM with CODESYS 4 on it. You don't need a CODESYS license for the build until 2028.
 
 ```yaml
 # .github/workflows/build.yml
@@ -168,13 +168,13 @@ Flow:
                  + .library to the GitHub Release
 ```
 
-Now "cutting a release" of a PLC library is one `git tag` — the same muscle memory as any software project.
+Now "cutting a release" of a PLC library is one `git tag` — the same muscle memory as shipping any npm or NuGet package.
 
 ---
 
 ## 6. A boot-app pipeline for small machines
 
-The article notes a second production-ready use case: **small device projects on Modbus TCP** (test benches, simple machines). `c4-cli bootapp compile` builds the boot application headless:
+Adamek's article names a second production-ready use case: small device projects on Modbus TCP, like test benches and simple machines. `c4-cli bootapp compile` builds the boot application headless:
 
 ```yaml
   bootapp:
@@ -187,20 +187,20 @@ The article notes a second production-ready use case: **small device projects on
         with: { name: bootapp, path: out/app.bootapp }
 ```
 
-You get a versioned, CI-built boot application artifact — ready to load onto the controller — with a full audit trail of which commit produced it.
+You get a versioned, CI-built boot application artifact ready to load onto the controller, with a full audit trail of which commit produced it.
 
 ---
 
 ## 7. Behavioral testing on CODESYS: compile ≠ correct
 
-`c4-cli library save-compiled` only proves the code **compiles**. It says nothing about whether an `FB_Motor` actually scales its setpoint. For that you need to **execute the code on a runtime and assert on its behavior** — the idea behind TcUnit, but TcUnit is bound to TwinCAT (`Tc2_*` libraries, ADS logging, a Beckhoff XAE runner). On CODESYS you reproduce the same pattern with CODESYS-native pieces — and, crucially, **no hardware**, because CODESYS 4 supports virtual runtimes (`Virtual Control for Linux SL`).
+`c4-cli library save-compiled` only proves the code **compiles**. It tells you nothing about whether `FB_Motor` actually scales its setpoint the way you think it does. For that you have to **run the code on a runtime and check what it does** — the same idea behind TcUnit. Trouble is, TcUnit is married to TwinCAT (`Tc2_*` libraries, ADS logging, a Beckhoff XAE runner). On CODESYS you rebuild that pattern from CODESYS-native pieces — and the nice part is you can do it with **no hardware**, because CODESYS 4 runs a virtual runtime (`Virtual Control for Linux SL`).
 
 ### The CODESYS-native test stack
 
-1. **Assertion FB in plain ST** — a tiny xUnit-style block, no vendor libraries, so it's portable across CODESYS/Automation Builder.
+1. **An assertion FB in plain ST.** A tiny xUnit-style block with no vendor libraries, so it's portable across CODESYS and Automation Builder.
 2. **A test-runner POU** that exercises your code and records pass/fail.
-3. **A runtime to execute on** — `Virtual Control for Linux SL` in a container on the CI runner. No PLC hardware.
-4. **Result export** — the runtime writes a **JUnit XML** to disk via the CAA File library; the CI reads it and turns it into a pass/fail gate.
+3. **A runtime to execute on.** `Virtual Control for Linux SL` in a container on the CI runner, no PLC hardware.
+4. **Result export.** The runtime writes a JUnit XML to disk via the CAA File library; the CI reads it and turns it into a pass/fail gate.
 
 ### Minimal ST assertion block
 
@@ -261,9 +261,9 @@ Writer(xExecute := xTestsDone, sPath := '/data/results.xml',
        sBody := Assert.sReport, nTotal := Assert.nTotal, nFailed := Assert.nFailed);
 ```
 
-### The one piece of glue: `FB_JUnitWriter`
+### Writing the results file: `FB_JUnitWriter`
 
-Because CODESYS 4 1.0.0.0 has **no Test Manager**, the runtime itself must emit the result file — there's no `c4-cli` command to read PLC variables. CAA File does this, but its FBs are **asynchronous** (`xExecute`/`xDone` over several cycles), so the writer is a small state machine you write **once** — not a one-liner, but reusable across every project:
+Because CODESYS 4 1.0.0.0 ships with no Test Manager, the runtime has to write the result file itself. There's no `c4-cli` command that reads PLC variables for you. CAA File handles the writing, but its FBs are asynchronous (`xExecute`/`xDone` spread over several cycles), so the writer ends up being a small state machine. You write it once and reuse it on every project:
 
 ```pascal
 FUNCTION_BLOCK FB_JUnitWriter
@@ -316,7 +316,7 @@ CASE eStep OF
 END_CASE
 ```
 
-A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some Automation Builder/CODESYS targets the equivalent is `SysFile`; on `Virtual Control for Linux SL` CAA File is available. `/data/...` must be a path the runtime can see (the mapped container volume, matching the `-v .../data:/data` mount in the Actions job). `STRING` is bounded (2000 here), so for large suites write incrementally after each test instead of buffering everything.
+Three caveats. The `FILE.*` blocks are CAA File (`CmpFileSys`); on some Automation Builder and CODESYS targets the equivalent is `SysFile`, and on `Virtual Control for Linux SL` CAA File is available. `/data/...` has to be a path the runtime can see, meaning the mapped container volume that matches the `-v .../data:/data` mount in the Actions job. And `STRING` is bounded (2000 here), so for large suites write incrementally after each test instead of buffering everything.
 
 ### Runtime-in-CI flow
 
@@ -369,7 +369,7 @@ A few honest notes: the `FILE.*` blocks are CAA File (`CmpFileSys`) — on some 
         run: docker rm -f vctl
 ```
 
-> The container image name is illustrative — CODESYS ships `Virtual Control for Linux SL`, which you package as the runner's test runtime. `c4-cli` already provides `controller login/logout` and `reset`, so the deploy-and-run step is native.
+> The container image name is illustrative. CODESYS ships `Virtual Control for Linux SL`, which you package as the runner's test runtime. `c4-cli` already provides `controller login/logout` and `reset`, so the deploy-and-run step is native.
 
 ### Getting the JUnit XML out as a pipeline drop
 
@@ -383,7 +383,7 @@ The runtime writes `results.xml` *inside the container*. To use it, you need it 
         └▶ artifact "drop" + test report
 ```
 
-With the `-v .../data:/data` mount above, the file appears on the runner by itself — no copy needed. Without a mount, pull it out with `docker cp`:
+With the `-v .../data:/data` mount above, the file appears on the runner by itself, no copy needed. Without a mount, pull it out with `docker cp`:
 
 ```yaml
       # fallback when not using a volume mount
@@ -404,8 +404,8 @@ With the `-v .../data:/data` mount above, the file appears on the runner by itse
 
 Two things matter here:
 
-- **`if: always()`** on both the copy and the uploads — you want the results *especially* when tests fail, otherwise the drop never gets published.
-- **Timing** — the runtime runs asynchronously, so don't read the file immediately. `wait-for-file.sh` polls until it exists and is non-empty (with a timeout); alternatively have `FB_JUnitWriter` also write a `done.flag` sentinel and wait on that.
+- `if: always()` on both the copy and the uploads. You want the results especially when tests fail, otherwise the drop never gets published.
+- Timing. The runtime runs asynchronously, so don't read the file immediately. `wait-for-file.sh` polls until it exists and is non-empty (with a timeout); alternatively have `FB_JUnitWriter` also write a `done.flag` sentinel and wait on that.
 
 On **Azure DevOps** the same two outputs are `PublishTestResults@2` (the gate/report) and `PublishPipelineArtifact@1` (the actual "drop"):
 
@@ -425,7 +425,7 @@ On **Azure DevOps** the same two outputs are `PublishTestResults@2` (the gate/re
       artifact: 'drop'
 ```
 
-So you end up with both surfaces: a **human-readable pass/fail report** that gates the PR, and a **downloadable `results.xml` drop** attached to the run for archiving or audit.
+So you end up with both surfaces: a human-readable pass/fail report that gates the PR, and a downloadable `results.xml` drop attached to the run for archiving or audit.
 
 ### Compile gate vs behavioral gate
 
@@ -434,13 +434,13 @@ So you end up with both surfaces: a **human-readable pass/fail report** that gat
 | **Compile** (§4) | `c4-cli library save-compiled` | the code builds on a clean machine |
 | **Behavioral** (§7) | ST runner on `Virtual Control` + JUnit | the logic actually does the right thing |
 
-Run both on every PR and you have the two gates software teams take for granted — adapted to CODESYS, with no hardware in the loop.
+Run both on every PR and you have the two gates software teams take for granted, adapted to CODESYS, with no hardware in the loop.
 
 ---
 
 ## 8. Where the honesty is: what CI can and can't do today
 
-CI only proves what the tooling supports. CODESYS 4 1.0.0.0 is **intentionally limited**, so be clear-eyed:
+CI only proves what the tooling supports, and CODESYS 4 1.0.0.0 is deliberately limited:
 
 | Want in your pipeline | Status in CODESYS 4 1.0.0.0 | What to do |
 |-----------------------|------------------------------|-----------|
@@ -451,7 +451,7 @@ CI only proves what the tooling supports. CODESYS 4 1.0.0.0 is **intentionally l
 | **Static analysis** | ❌ not in 4 yet | CODESYS 3, or lint the text files yourself |
 | Online change / forcing / breakpoints | ❌ | keep **CODESYS 3** for commissioning |
 
-So today CI/CD for CODESYS 4 is strongest for **library development and small Modbus machines** — exactly the two cases CODESYS Group ships as production-ready.
+So today CI/CD for CODESYS 4 is strongest for library development and small Modbus machines, the two cases CODESYS Group ships as production-ready.
 
 ---
 
@@ -469,22 +469,22 @@ You don't have to choose. Write and test in CODESYS 3, build in the CODESYS 4 pi
         └▶ artifact + release
 ```
 
-- **Humans + rich tooling** (static analysis, commissioning) stay in CODESYS 3.
-- **The machine** (reproducible compile, locked deps, release artifacts, and now **behavioral tests on a virtual controller** per §7) moves to the CODESYS 4 CLI.
-- The **text format is the contract** between the two — both environments read the same library source.
+- Static analysis and commissioning stay in CODESYS 3, where the tooling is rich.
+- Reproducible compile, locked deps, release artifacts, and behavioral tests on a virtual controller (§7) move to the CODESYS 4 CLI.
+- The text format is the contract between the two. Both environments read the same library source.
 
-> You no longer *have* to borrow CODESYS 3 just for tests: §7 shows a hardware-free behavioral gate running entirely on the CODESYS 4 side. Use CODESYS 3 for what 4 still lacks (static analysis, online commissioning), not for testing.
+> You don't have to borrow CODESYS 3 just for tests. §7 runs a hardware-free behavioral gate entirely on the CODESYS 4 side. Use CODESYS 3 for what 4 still lacks, static analysis and online commissioning, not for testing.
 
 ---
 
 ## 10. Takeaways
 
-- CODESYS 4's real headline isn't the browser UI — it's that **PLC code finally behaves like software**: text files, locked dependencies, a CLI, and therefore CI/CD.
-- A GitHub Actions pipeline on a self-hosted runner gives you: a **compile gate on every PR**, **reproducible builds** from a locked dependency set, and **one-tag releases** of `.compiled-library` artifacts.
-- Be honest about the gaps — no static analysis in CODESYS 4 yet — but you *can* run **behavioral unit tests natively** on a virtual controller (§7); bridge the rest with a **hybrid CODESYS 3 + 4** workflow.
+- The real change in CODESYS 4 is that PLC code behaves like software: text files, locked dependencies, a CLI, and therefore CI/CD. The browser UI is the least interesting part.
+- A GitHub Actions pipeline on a self-hosted runner gives you a compile gate on every PR, reproducible builds from a locked dependency set, and one-tag releases of `.compiled-library` artifacts.
+- There's no static analysis in CODESYS 4 yet, but you can run behavioral unit tests natively on a virtual controller (§7). Bridge the rest with a hybrid CODESYS 3 + 4 workflow.
 - Your IEC 61131-3 and CODESYS 3 skills carry over unchanged; what you add is the software-engineering layer around them.
 
-The same discipline — *config/code as a versioned artifact behind an automated gate* — is exactly what substation engineering needs for IEC 61850 SCD files too. That's a story for another post.
+The same discipline, config as a versioned artifact behind an automated gate, is what substation engineering needs for IEC 61850 SCD files. I'll write that one up separately.
 
 ---
 
