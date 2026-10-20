@@ -477,12 +477,7 @@ You don't have to choose. Write and test in CODESYS 3, build in the CODESYS 4 pi
 
 ---
 
-## 10. Takeaways
-
-- The real change in CODESYS 4 is that PLC code behaves like software: text files, locked dependencies, a CLI, and therefore CI/CD. The browser UI is the least interesting part.
-- A GitHub Actions pipeline on a self-hosted runner gives you a compile gate on every PR, reproducible builds from a locked dependency set, and one-tag releases of `.compiled-library` artifacts.
-- There's no static analysis in CODESYS 4 yet, but you can run behavioral unit tests natively on a virtual controller (§7). Bridge the rest with a hybrid CODESYS 3 + 4 workflow.
-- Your IEC 61131-3 and CODESYS 3 skills carry over unchanged; what you add is the software-engineering layer around them.
+Your IEC 61131-3 and CODESYS 3 skills carry over unchanged; what you add is the software-engineering layer around them.
 
 The same discipline, config as a versioned artifact behind an automated gate, is what substation engineering needs for IEC 61850 SCD files. I'll write that one up separately.
 
