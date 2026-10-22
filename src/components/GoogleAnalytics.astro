@@ -1,0 +1,45 @@
+---
+const gaId = 'G-EP7BEK2Z8Q';
+const enabled = import.meta.env.PROD;
+---
+
+{enabled && (
+	<>
+		<link rel="preconnect" href="https://www.googletagmanager.com" />
+		<meta name="ga-id" content={gaId} />
+		<script>
+			declare global {
+				interface Window {
+					dataLayer: unknown[];
+				}
+			}
+
+			const gaId = document.querySelector<HTMLMetaElement>('meta[name="ga-id"]')?.content;
+
+			if (gaId) {
+				window.dataLayer = window.dataLayer || [];
+				// gtag.js reads the raw `arguments` object, so it must not be spread into an array.
+				const gtag = function (this: unknown) {
+					window.dataLayer.push(arguments);
+				} as (...args: unknown[]) => void;
+
+				const tag = document.createElement('script');
+				tag.async = true;
+				tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+				document.head.appendChild(tag);
+
+				gtag('js', new Date());
+				gtag('config', gaId, { send_page_view: false });
+
+				// ClientRouter navigations don't reload the page, so page views are sent manually.
+				document.addEventListener('astro:page-load', () => {
+					gtag('event', 'page_view', {
+						page_title: document.title,
+						page_location: location.href,
+						page_path: location.pathname + location.search,
+					});
+				});
+			}
+		</script>
+	</>
+)}

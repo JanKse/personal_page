@@ -5,6 +5,7 @@ import MobileHeader from '../components/MobileHeader.astro';
 import Footer from '../components/Footer.astro';
 import CVBadge from '../components/CVBadge.astro';
 import LightModeEnable from '../components/LightModeEnable.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import { ClientRouter } from 'astro:transitions';
 import type { ImageMetadata } from 'astro';
 import '../app.css';
@@ -61,6 +62,8 @@ const imageURL = new URL(typeof image === 'string' ? image : image.src, site).hr
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageURL} />
 		<meta name="twitter:image:alt" content={imageAlt} />
+
+		<GoogleAnalytics />
 		<script>
 			 import {updateAfterSwap} from '../js/helpers'
 			 // On page load or when changing themes, best to add inline in `head` to avoid FOUC
