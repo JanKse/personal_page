@@ -39,7 +39,7 @@ The layers paid off later. Each decision had an obvious home, so nothing ended u
 
 ## Step 2: One MCP gateway in front of everything
 
-The first big piece was an MCP gateway, a single server that exposes about 60 tools through the Model Context Protocol:
+The first big piece was an MCP gateway, a single server that exposes tools through the Model Context Protocol:
 
 - ES|QL queries against ELK
 - Azure DevOps builds, work items and pull requests
@@ -115,7 +115,7 @@ The judge makes mistakes too. It flagged bug numbers from a human correction as 
 
 The project was also an experiment in building software differently. I gave short instructions, in Slovak, to one coordinator chat in the Copilot app. The coordinator designed the system, drew the diagrams and split the work into child sessions, each with its own git worktree and branch. The child sessions wrote code, ran tests, committed and reported back. Pull requests stayed a human decision.
 
-Over two weeks, alongside my regular work, that came to about 29 commits and more than 40,000 lines, including tests and eval scenarios. All tests pass.
+I built it over two weeks, alongside my regular work, including tests and eval scenarios. All tests pass.
 
 What I learned:
 
