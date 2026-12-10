@@ -23,7 +23,7 @@ Here is how the experiment went, step by step.
 
 ## Step 1: Architecture before prompts
 
-I started with a design. I split the LLM application into nine layers:
+Most agent demos start with a prompt and a few tools, and everything else gets bolted on later. I knew I would need permissions, limits, tracing and a way to measure quality, so I started with a design and gave each of them a place before writing any code. I split the LLM application into nine layers:
 
 1. **Foundation model.** Claude via the GitHub Copilot API. One model runs the agent, a stronger one acts as judge, and a cheap one scores runs continuously.
 2. **System prompt.** Versioned instructions with a `prompt_version`.
@@ -39,8 +39,6 @@ The layers paid off later. Each decision had an obvious home, so nothing ended u
 
 ![Architecture of the triage agent, MCP gateway, feedback loop and observability](./img_triage-agent/architecture.svg)
 
-**Why start with layers?** Most agent demos start with a prompt and a few tools, and everything else gets bolted on later. I knew from the start that I would need permissions, limits, tracing and a way to measure quality, so I gave each of them a place before writing code.
-
 ## Step 2: One MCP gateway in front of everything
 
 The first big piece was an MCP gateway, a single server that exposes tools through the Model Context Protocol:
@@ -50,7 +48,7 @@ The first big piece was an MCP gateway, a single server that exposes tools throu
 - wiki and documentation search
 - OPC UA and test rack status
 
-**Why a gateway instead of tools inside the agent?** Three reasons. My Python agent, Copilot in VS Code and the Copilot desktop app all use the same tools, so I write each integration once. Security lives in one place: every tool is tagged `read` or `write`, an agent only gets the tools it is allowed to use, and a human finishes each backend login in the browser. And caching and telemetry come with it, so repeated queries are cheap and every call shows up in the traces.
+I put a gateway in front instead of wiring tools into the agent for three reasons. My Python agent, Copilot in VS Code and the Copilot desktop app all use the same tools, so I write each integration once. Security lives in one place: every tool is tagged `read` or `write`, an agent only gets the tools it is allowed to use, and a human finishes each backend login in the browser. And caching and telemetry come with it, so repeated queries are cheap and every call shows up in the traces.
 
 I also wrote rules for failure. When a backend does not answer, the agent says it does not know and stops. It must not fill the gap with a guess.
 
@@ -63,13 +61,13 @@ I built the agent with pydantic_ai, mainly for structured output:
 - `UsageLimits` caps the requests and tokens a single run can spend.
 - `MCPToolset` plugs in the gateway's tools.
 
-The first version pulled failures from ELK, grouped them by error signature, ran the LLM on each group and wrote a markdown report. A day later it ran as an Azure DevOps pipeline job.
+Structured output matters because a pipeline cannot act on a paragraph of prose. With a schema, the report, the duplicate check and the evals all read the same fields, and a missing piece of evidence is a validation error instead of something a human has to notice.
 
-**Why structured output?** A pipeline cannot act on a paragraph of prose. With a schema, the report, the duplicate check and the evals all read the same fields, and a missing piece of evidence is a validation error instead of something a human has to notice.
+The first version pulled failures from ELK, grouped them by error signature, ran the LLM on each group and wrote a markdown report. A day later it ran as an Azure DevOps pipeline job.
 
 ## Step 4: Observability
 
-**Why trace an agent?** When the agent gets a verdict wrong, I want to see which tools it called, what came back and how many tokens it burned. Reading the final answer tells me none of that. So I instrumented the agent and the gateway with OpenTelemetry and sent the traces to Arize Phoenix.
+When the agent gets a verdict wrong, the final answer does not tell me why. I want to see which tools it called, what came back and how many tokens it burned. So I instrumented the agent and the gateway with OpenTelemetry and sent the traces to Arize Phoenix.
 
 What I learned:
 
@@ -88,7 +86,7 @@ The agent had the right tools but stopped digging too early, and it had no way t
 
 ## Step 6: A graph, feedback and memory
 
-I rebuilt the agent as a graph with `pydantic_graph`:
+In a plain agent loop the model decides every step: which tool to call, when to stop, whether it has enough evidence. My first real case showed what happens when it stops too early, so I rebuilt the agent as a graph with `pydantic_graph`:
 
 ```
 Collect → Group → RecallMemory → Assess → Verify → Report
@@ -102,15 +100,13 @@ Collect → Group → RecallMemory → Assess → Verify → Report
 - **Feedback** comes in through `approve`, `reject` and `correct` commands and lands in `feedback.jsonl`, the single source of truth.
 - **RecallMemory** reuses a human-confirmed verdict for an identical case without calling the LLM. After I corrected the demo build, the re-run took 9 seconds with zero LLM requests. For similar cases, confirmed examples go into the prompt as few-shot examples.
 
-The agent learns only from verdicts a human confirmed, never from its own output.
+Collecting, grouping, recalling memory and writing the report are now ordinary code that I can test node by node. The LLM only works in Assess, and Verify can send it back.
 
-**Why a graph instead of one agent loop?** In a plain agent loop the model decides every step: which tool to call, when to stop, whether it has enough evidence. My first real case showed what happens when it stops too early. In the graph, collecting, grouping, recalling memory and writing the report are ordinary code. The LLM only works in Assess, and Verify can send it back. Each node can be tested on its own, and a run can resume from the last node instead of starting over.
-
-**Why learn only from humans?** If the agent learned from its own verdicts, one wrong answer would turn into a confident pattern. Human-confirmed cases are slower to collect, but each one is correct.
+The agent learns only from verdicts a human confirmed, never from its own output. If it learned from itself, one wrong answer would turn into a confident pattern. Human-confirmed cases are slower to collect, but I know each one is correct.
 
 ## Step 7: Evals with a golden set, replay and LLM-as-judge
 
-**Why evals?** Without measurement I cannot tell whether a prompt or model change made the agent better or worse. "It looked fine on the last build" is not a test. So I added:
+Without measurement I cannot tell whether a prompt or model change made the agent better or worse, and "it looked fine on the last build" is not a test. So I added:
 
 - **Golden set.** Cases whose correct answer a human confirmed. The demo build was the first one.
 - **Replay.** Every run records its tool responses in `tool_calls.jsonl`. Tests play those back instead of querying live systems, so they are fast and repeatable.
@@ -121,7 +117,7 @@ The agent learns only from verdicts a human confirmed, never from its own output
 
 The judge makes mistakes too. It flagged bug numbers from a human correction as invented, because it never saw them in the tool responses. I fixed it by giving the judge the same reviewed cases a human reviewer would see.
 
-**Why a different model as judge?** A model grading its own answer with the same prompt tends to agree with itself. A different model with its own rubric catches more, and the deterministic checks on category and duplicate do not depend on any model at all.
+I use a different model as judge because a model grading its own answer with the same prompt tends to agree with itself. A second model with its own rubric catches more, and the deterministic checks on category and duplicate do not depend on any model at all.
 
 ## How this compares to a typical agent setup
 
@@ -146,7 +142,7 @@ The project was also an experiment in building software differently. I gave shor
 
 I built it over two weeks, alongside my regular work, including tests and eval scenarios. All tests pass.
 
-**Why not one coding agent in the IDE?** The usual agentic workflow is one Copilot agent in VS Code working on one task while I watch and review each step. That works for a feature. For a whole stack it meant I was the bottleneck. With a coordinator, the gateway, the agent and the evals moved forward in parallel sessions, each isolated in its own worktree, and I reviewed results instead of keystrokes. The trade-off is that I had to check every report more carefully, because I was not watching the work happen.
+The usual agentic workflow is one Copilot agent in VS Code working on one task while I watch and review each step. That works for a feature, but for a whole stack I would have been the bottleneck. With a coordinator, the gateway, the agent and the evals moved forward in parallel sessions, each isolated in its own worktree, and I reviewed results instead of keystrokes. The trade-off is that I had to check every report more carefully, because I was not watching the work happen.
 
 What I learned:
 
