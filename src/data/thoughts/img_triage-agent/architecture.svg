@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 14px; fill: #334155; }
+      .m { font-size: 13px; fill: #475569; }
+      .l { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#a); }
+      .d { stroke: #475569; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+
+  <!-- Model -->
+  <rect x="40" y="30" width="1120" height="70" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="60" y="60" class="t">Foundation models · Claude via GitHub Copilot API</text>
+  <text x="60" y="84" class="s">agent model  ·  stronger model as LLM-as-judge  ·  cheap model for online evals  ·  versioned system prompt</text>
+
+  <!-- Clients -->
+  <rect x="40" y="140" width="330" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="60" y="172" class="t">Clients</text>
+  <rect x="60" y="190" width="290" height="250" rx="10" fill="#ffffff" stroke="#2563eb"/>
+  <text x="76" y="216" class="t" style="font-size:16px">Triage agent</text>
+  <text x="76" y="238" class="m">pydantic_ai + pydantic_graph</text>
+  <text x="76" y="268" class="s">Collect → Group</text>
+  <text x="76" y="292" class="s">→ RecallMemory</text>
+  <text x="76" y="316" class="s">→ Assess ⇄ Verify</text>
+  <text x="76" y="340" class="s">→ Report</text>
+  <text x="76" y="372" class="m">structured output (submit_triage)</text>
+  <text x="76" y="394" class="m">output validator + ModelRetry</text>
+  <text x="76" y="416" class="m">usage limits · checkpoint / resume</text>
+  <rect x="60" y="455" width="140" height="66" rx="10" fill="#ffffff" stroke="#2563eb"/>
+  <text x="74" y="484" class="s">Copilot in</text>
+  <text x="74" y="504" class="s">VS Code</text>
+  <rect x="210" y="455" width="140" height="66" rx="10" fill="#ffffff" stroke="#2563eb"/>
+  <text x="224" y="484" class="s">GitHub Copilot</text>
+  <text x="224" y="504" class="s">desktop app</text>
+
+  <!-- Gateway -->
+  <rect x="430" y="140" width="340" height="400" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="450" y="172" class="t">MCP gateway</text>
+  <text x="450" y="194" class="m">one server, all tools via Model Context Protocol</text>
+  <rect x="450" y="212" width="300" height="60" rx="10" fill="#ffffff" stroke="#059669"/>
+  <text x="466" y="238" class="s">Access control</text>
+  <text x="466" y="258" class="m">read / write tags · per-backend login</text>
+  <rect x="450" y="284" width="300" height="60" rx="10" fill="#ffffff" stroke="#059669"/>
+  <text x="466" y="310" class="s">Guardrails</text>
+  <text x="466" y="330" class="m">read-only by default · human approves actions</text>
+  <rect x="450" y="356" width="300" height="60" rx="10" fill="#ffffff" stroke="#059669"/>
+  <text x="466" y="382" class="s">Cache</text>
+  <text x="466" y="402" class="m">repeated queries are cheap</text>
+  <rect x="450" y="428" width="300" height="60" rx="10" fill="#ffffff" stroke="#059669"/>
+  <text x="466" y="454" class="s">Telemetry</text>
+  <text x="466" y="474" class="m">OpenTelemetry spans for every call</text>
+
+  <!-- Backends -->
+  <rect x="830" y="140" width="330" height="400" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="850" y="172" class="t">Backends</text>
+  <rect x="850" y="190" width="290" height="70" rx="10" fill="#ffffff" stroke="#ea580c"/>
+  <text x="866" y="220" class="s">ELK</text>
+  <text x="866" y="242" class="m">test results · ES|QL queries</text>
+  <rect x="850" y="275" width="290" height="70" rx="10" fill="#ffffff" stroke="#ea580c"/>
+  <text x="866" y="305" class="s">Azure DevOps</text>
+  <text x="866" y="327" class="m">builds · work items · pull requests</text>
+  <rect x="850" y="360" width="290" height="70" rx="10" fill="#ffffff" stroke="#ea580c"/>
+  <text x="866" y="390" class="s">Wiki &amp; documentation</text>
+  <text x="866" y="412" class="m">RAG index</text>
+  <rect x="850" y="445" width="290" height="70" rx="10" fill="#ffffff" stroke="#ea580c"/>
+  <text x="866" y="475" class="s">Test racks</text>
+  <text x="866" y="497" class="m">OPC UA · rack status</text>
+
+  <!-- Arrows main -->
+  <path d="M370 320 L428 320" class="l"/>
+  <path d="M770 320 L828 320" class="l"/>
+  <path d="M205 140 L205 102" class="l"/>
+
+  <!-- Bottom: feedback & evals -->
+  <rect x="40" y="590" width="740" height="200" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="60" y="622" class="t">Feedback loop &amp; evals</text>
+  <rect x="60" y="640" width="160" height="70" rx="10" fill="#ffffff" stroke="#ca8a04"/>
+  <text x="74" y="668" class="s">Human review</text>
+  <text x="74" y="690" class="m">approve / reject / correct</text>
+  <rect x="250" y="640" width="150" height="70" rx="10" fill="#ffffff" stroke="#ca8a04"/>
+  <text x="264" y="668" class="s">feedback.jsonl</text>
+  <text x="264" y="690" class="m">single source of truth</text>
+  <rect x="430" y="640" width="160" height="70" rx="10" fill="#ffffff" stroke="#ca8a04"/>
+  <text x="444" y="668" class="s">Golden set</text>
+  <text x="444" y="690" class="m">+ recorded replays</text>
+  <rect x="620" y="640" width="140" height="70" rx="10" fill="#ffffff" stroke="#ca8a04"/>
+  <text x="634" y="668" class="s">Evals</text>
+  <text x="634" y="690" class="m">judge · regression</text>
+  <path d="M220 675 L248 675" class="l"/>
+  <path d="M400 675 L428 675" class="l"/>
+  <path d="M590 675 L618 675" class="l"/>
+  <text x="60" y="750" class="m">Confirmed verdicts feed RecallMemory: identical cases skip the LLM, similar ones become few-shot examples.</text>
+  <text x="60" y="772" class="m">Online evals score unreviewed production runs with a cheap model.</text>
+
+  <!-- Report -> human, memory -> agent -->
+  <path d="M120 540 L120 588" class="l"/>
+  <text x="128" y="575" class="m">report</text>
+  <path d="M330 590 L330 542" class="d"/>
+  <text x="338" y="575" class="m">memory</text>
+
+  <!-- Phoenix -->
+  <rect x="830" y="590" width="330" height="200" rx=" 12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="850" y="622" class="t">Observability · Arize Phoenix</text>
+  <text x="850" y="652" class="s">traces and spans for agent + gateway</text>
+  <text x="850" y="678" class="s">tokens · latency · tool calls</text>
+  <text x="850" y="704" class="s">annotations:</text>
+  <text x="850" y="726" class="m">human_review · eval_judge · online_eval</text>
+  <path d="M600 540 L600 565 L995 565 L995 588" class="d"/>
+  <path d="M780 700 L828 700" class="d"/>
+</svg>
