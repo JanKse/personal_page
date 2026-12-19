@@ -3,7 +3,7 @@ title: 'DigSilent PowerFactory Co-simulation'
 description: 'Case study: testing real PLC control and protection logic against a simulated power grid (DIgSILENT PowerFactory + ABB AC500 over OPC UA) before it touches real equipment.'
 alt: 'Generated image based on Co-simulation prompt'
 imgPath: "../../assets/co-simulation.webp"
-gitlab: "https://gitlab.com/jan.ksenak/dp_pfc"
+gitlab: "https://github.com/JanKse/powerfactory-plc-cosimulation"
 date: 2024-12-14
 tags: 
     - 'DigSilent PF'
