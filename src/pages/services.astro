@@ -8,7 +8,7 @@ const tracks = [
         id: 'plc-protocols',
         label: 'Track A',
         title: 'PLC & Industrial Protocols',
-        intro: 'For system integrators, machine builders and plant teams who need a comms problem solved or inherited control code made understandable.',
+        intro: 'For system integrators, machine builders and plant teams who need a comms problem solved, inherited control code made understandable, or new PLC and HMI code written.',
         services: [
             {
                 title: 'Industrial Protocol Troubleshooting',
@@ -32,6 +32,18 @@ const tracks = [
                 ],
                 audience: 'Plant maintenance teams and factories that inherited undocumented control code.',
                 icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>',
+            },
+            {
+                title: 'PLC & HMI Programming',
+                summary: 'New PLC programs and operator screens built to your specification, structured and documented so your team can maintain them.',
+                deliverables: [
+                    'PLC application in IEC 61131-3 (ST/LD/FBD) for CODESYS, Siemens, B&R or ABB AC500',
+                    'HMI / visualization screens with alarms and recipes',
+                    'Fieldbus and protocol integration (PROFINET, Modbus, OPC UA, MQTT)',
+                    'I/O list, code documentation and a commissioning checklist',
+                ],
+                audience: 'Machine builders and integrators who need extra PLC/HMI capacity for a new machine or a retrofit.',
+                icon: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
             },
         ],
     },
@@ -65,6 +77,19 @@ const tracks = [
                 audience: 'Engineering teams facing a release, a certification step, or a test backlog without enough V&V people.',
                 icon: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>',
             },
+            {
+                title: 'Digital Twins & Simulation',
+                summary: 'Test your control logic against a simulated plant before it touches real equipment: from a simple process model to a co-simulation coupled with a real PLC.',
+                deliverables: [
+                    'Simulation model of the process, machine or energy network (e.g. pandapower, pandapipes, PowerFactory)',
+                    'Co-simulation coupling with the real or virtual PLC over OPC UA or Modbus (Mosaik)',
+                    'Automated test scenarios, including faults that are unsafe to test on site',
+                    'Result reports and a setup your team can re-run',
+                ],
+                audience: 'Teams validating control or protection logic for machines, energy grids or heating networks before commissioning.',
+                icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
+                link: { href: '/projects/co-simulation', text: 'Example: PowerFactory and PLC co-simulation' },
+            },
         ],
     },
 ];
@@ -76,7 +101,7 @@ const steps = [
 ];
 ---
 
-<Layout title="Services" description="Industrial test automation and DevOps contractor: industrial protocol troubleshooting, legacy PLC code documentation & audit, test automation & CI/CD for PLC and embedded projects, and verification & validation support.">
+<Layout title="Services" description="Industrial test automation and DevOps contractor: industrial protocol troubleshooting, legacy PLC code documentation & audit, PLC & HMI programming, test automation & CI/CD for PLC and embedded projects, verification & validation support, and digital twins & simulation.">
     <div class="flex flex-col w-full relative flex-grow">
         <div class="space-y-10 lg:space-y-16 pb-8 text-left dark:text-neutral-100 text-neutral-950">
             <section class="space-y-4">
