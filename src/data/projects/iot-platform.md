@@ -3,7 +3,7 @@ title: 'IoT Platform'
 description: 'IoT platform for Modbus and MQTT device management'
 alt: 'Generated image based on Iot Platform prompt'
 imgPath: "../../assets/iot_platform_img.jpg"
-gitlab: "https://gitlab.com/jan.ksenak/iot_platform"
+gitlab: "https://github.com/JanKse/iot_platform"
 date: 2024-12-14
 tags: 
     - 'FastAPI'
