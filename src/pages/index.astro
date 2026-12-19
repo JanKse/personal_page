@@ -9,26 +9,62 @@ import {sortByDate} from '../js/helpers'
 const allProjects = await getCollection('projects');
 
 const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,2)
+const tracks = [
+    {
+        label: 'Track A',
+        title: 'PLC & Industrial Protocols',
+        text: 'Protocol troubleshooting (Modbus, OPC UA, MQTT, PROFINET, IEC 61850) and documentation & audit of legacy PLC code. For integrators, machine builders and plant teams.',
+        cta: 'See Track A services',
+        href: '/services#plc-protocols',
+    },
+    {
+        label: 'Track B',
+        title: 'Test Automation & CI/CD',
+        text: 'CI/CD and automated tests for PLC and embedded projects, plus hands-on verification & validation support. For product and engineering teams.',
+        cta: 'See Track B services',
+        href: '/services#test-automation',
+    },
+];
+
+const engagement = [
+    { label: 'Based in', value: 'Czech Republic (CET)' },
+    { label: 'Works', value: 'Remote, as a freelance contractor (B2B)' },
+    { label: 'Language', value: 'English' },
+    { label: 'Availability', value: 'By arrangement' },
+];
+
 const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,3)
 
 ---
 
-<Layout description="Jan Ksenak – SW Automation Engineer from the Czech Republic building test automation frameworks, CI/CD pipelines and industrial automation software.">
+<Layout description="Jan Ksenak – industrial test automation & DevOps contractor from the Czech Republic: PLC and industrial protocol troubleshooting, test automation and CI/CD for PLC and embedded projects, verification & validation support.">
    
     <div class="space-y-8">
         <div class="space-y-5">
             <h1 class="text-4xl lg:text-5xl font-semibold dark:text-neutral-100 text-neutral-950">
-                Hey, I'm Jan,<br>A <span class="dark:text-neutral-400 text-neutral-500">SW Automation</span> Engineer.
-                    
+                Hey, I'm Jan.<br>I make <span class="dark:text-neutral-400 text-neutral-500">industrial systems</span> easier to test.
             </h1>
-            <h3 class="dark:text-neutral-400 text-neutral-600 text-pretty">Passionate SW automation engineer with a knack for creating dynamic applications,
-                <br>exploring cutting-edge technologies, and engaging in outdoor adventures.</h3>
-            <div class="flex items-center gap-3 dark:text-neutral-100 text-neutral-950">
-                <a href="/about">
-                    <button class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">About</button>
-                </a>
+            <h3 class="dark:text-neutral-400 text-neutral-600 text-pretty max-w-[700px]">Industrial test automation &amp; DevOps contractor. I help integrators fix PLC and protocol problems, and help product teams automate testing and CI/CD for PLC and embedded projects.</h3>
+            <div class="flex flex-wrap items-center gap-3 dark:text-neutral-100 text-neutral-950">
+                <a href="/services" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">View services</a>
+                <a href="/contact" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
                 <CopyEmailButton />
             </div>
+            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm dark:text-neutral-400 text-neutral-500" aria-label="How I work">
+                {engagement.map(item => (
+                    <li><span class="font-semibold dark:text-neutral-100 text-neutral-950">{item.label}:</span> {item.value}</li>
+                ))}
+            </ul>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 dark:text-neutral-100 text-neutral-950">
+            {tracks.map(track => (
+                <a href={track.href} class="rounded-xl border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-900 p-6 space-y-2 hover:opacity-[0.8] block">
+                    <p class="text-xs font-semibold uppercase tracking-wider dark:text-neutral-400 text-neutral-500">{track.label}</p>
+                    <h3 class="font-medium text-lg">{track.title}</h3>
+                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">{track.text}</p>
+                    <p class="text-sm font-medium pt-1">{track.cta} &rarr;</p>
+                </a>
+            ))}
         </div>
         <div class="space-y-5">
             <h3 class="font-medium text-lg dark:text-neutral-100 text-neutral-950">New drops</h3>
