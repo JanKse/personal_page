@@ -6,6 +6,7 @@ import ThoughtsSmallCard from '../components/ThoughtsSmallCard.astro';
 import CopyEmailButton from '../components/CopyEmailButton.astro';
 import { getCollection } from 'astro:content';
 import {sortByDate} from '../js/helpers'
+import { homeJsonLd } from '../js/structuredData';
 const allProjects = await getCollection('projects');
 
 const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,2)
@@ -15,14 +16,14 @@ const tracks = [
         title: 'PLC & Industrial Protocols',
         text: 'Protocol troubleshooting (Modbus, OPC UA, MQTT, PROFINET, IEC 61850) and documentation & audit of legacy PLC code. For integrators, machine builders and plant teams.',
         cta: 'See Track A services',
-        href: '/services#plc-protocols',
+        href: '/services/#plc-protocols',
     },
     {
         label: 'Track B',
         title: 'Test Automation & CI/CD',
         text: 'CI/CD and automated tests for PLC and embedded projects, plus hands-on verification & validation support. For product and engineering teams.',
         cta: 'See Track B services',
-        href: '/services#test-automation',
+        href: '/services/#test-automation',
     },
 ];
 
@@ -37,17 +38,17 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
 
 ---
 
-<Layout description="Jan Ksenak – industrial test automation & DevOps contractor from the Czech Republic: PLC and industrial protocol troubleshooting, test automation and CI/CD for PLC and embedded projects, verification & validation support.">
+<Layout jsonLd={homeJsonLd} description="Freelance contractor for PLC test automation, CI/CD and industrial protocol troubleshooting (Modbus, OPC UA, PROFINET). Remote, based in the Czech Republic.">
    
     <div class="space-y-8">
         <div class="space-y-5">
             <h1 class="text-4xl lg:text-5xl font-semibold dark:text-neutral-100 text-neutral-950">
                 Hey, I'm Jan.<br>I make <span class="dark:text-neutral-400 text-neutral-500">industrial systems</span> easier to test.
             </h1>
-            <h3 class="dark:text-neutral-400 text-neutral-600 text-pretty max-w-[700px]">Industrial test automation &amp; DevOps contractor. I help integrators fix PLC and protocol problems, and help product teams automate testing and CI/CD for PLC and embedded projects.</h3>
+            <p class="dark:text-neutral-400 text-neutral-600 text-pretty max-w-[700px]">Industrial test automation &amp; DevOps contractor. I help integrators fix PLC and protocol problems, and help product teams automate testing and CI/CD for PLC and embedded projects.</p>
             <div class="flex flex-wrap items-center gap-3 dark:text-neutral-100 text-neutral-950">
-                <a href="/services" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">View services</a>
-                <a href="/contact" data-track="get_in_touch_click" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
+                <a href="/services/" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">View services</a>
+                <a href="/contact/" data-track="get_in_touch_click" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
                 <CopyEmailButton />
             </div>
             <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm dark:text-neutral-400 text-neutral-500" aria-label="How I work">
@@ -60,14 +61,14 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
             {tracks.map(track => (
                 <a href={track.href} class="rounded-xl border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-900 p-6 space-y-2 hover:opacity-[0.8] block">
                     <p class="text-xs font-semibold uppercase tracking-wider dark:text-neutral-400 text-neutral-500">{track.label}</p>
-                    <h3 class="font-medium text-lg">{track.title}</h3>
+                    <h2 class="font-medium text-lg">{track.title}</h2>
                     <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">{track.text}</p>
                     <p class="text-sm font-medium pt-1">{track.cta} &rarr;</p>
                 </a>
             ))}
         </div>
         <div class="space-y-5">
-            <h3 class="font-medium text-lg dark:text-neutral-100 text-neutral-950">New drops</h3>
+            <h2 class="font-medium text-lg dark:text-neutral-100 text-neutral-950">New drops</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {ltsProjects.map(project => (
                     <ProjectCard project={project}></ProjectCard>
@@ -78,7 +79,7 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
         <div class="rounded-xl border overflow-hidden border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-900 dark:text-neutral-100 text-neutral-950">
             <div class="h-full">
                 <div class="p-6">
-                    <h3 class="font-medium text-lg">Thoughts</h3>
+                    <h2 class="font-medium text-lg">Thoughts</h2>
                     {latestThoughts.length > 0 ? (
                         <div class="mt-3 -mx-2 flex flex-col gap-1">
                             {latestThoughts.map(thought => <ThoughtsSmallCard thought={thought} />)}

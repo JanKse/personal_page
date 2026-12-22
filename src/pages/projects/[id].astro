@@ -19,7 +19,7 @@ const { Content } = await render(project);
 const isGitHub = new URL(project.data.gitlab).hostname === 'github.com';
 
 ---
-<Layout title={project.data.title} description={project.data.description} image={project.data.imgPath} imageAlt={project.data.alt} type="article">
+<Layout title={project.data.seoTitle ?? project.data.title} description={project.data.description} image={project.data.imgPath} imageAlt={project.data.alt} type="article">
     <article class="prose-neutral dark:prose-invert prose lg:prose-xl prose-img:mx-auto ">
         <h1>{project.data.title}</h1>
         <div class="flex flex-wrap flex-row gap-1 w-full mb-4">

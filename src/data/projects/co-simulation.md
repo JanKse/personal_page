@@ -1,12 +1,13 @@
 ---
-title: 'DigSilent PowerFactory Co-simulation'
+title: 'DIgSILENT PowerFactory Co-simulation'
+seoTitle: 'PLC Hardware-in-the-Loop with DIgSILENT PowerFactory'
 description: 'Case study: testing real PLC control and protection logic against a simulated power grid (DIgSILENT PowerFactory + ABB AC500 over OPC UA) before it touches real equipment.'
-alt: 'Generated image based on Co-simulation prompt'
+alt: 'Illustration of a simulated power grid with solar panels and pylons connected to a PLC over OPC UA'
 imgPath: "../../assets/co-simulation.webp"
 gitlab: "https://github.com/JanKse/powerfactory-plc-cosimulation"
 date: 2024-12-14
 tags: 
-    - 'DigSilent PF'
+    - 'DIgSILENT PowerFactory'
     - 'Mosaik'
     - 'OPC UA'
     - 'ABB AC500'
@@ -34,14 +35,14 @@ The system has three core components:
 
 At each simulation step, the PLC receives measurements from the simulated grid, runs its control and protection logic, and sends setpoints back to PowerFactory.
 
-![System architecture](./img_co-simulation/comm_desc.png)
+![Data exchange between PowerFactory, Mosaik and the AC500 PLC over OPC UA](./img_co-simulation/comm_desc.png)
 
 ### What I built
 - **PowerFactory adapter** on top of the PowerFactory Python API: time alignment with the global schedule and cyclic read/write of grid values.
 - **OPC UA adapter** linking the physical AC500 controller to the simulation.
 - **Mosaik scenarios** that define network topology, controller parameters and fault cases declaratively, so a new test case needs no hardware changes.
 
-![Virtual Commissioning](./img_co-simulation/HIL.png)
+![Hardware-in-the-loop setup for virtual commissioning of the PLC controller](./img_co-simulation/HIL.png)
 
 ## The result
 - **Safe validation:** real control algorithms are tested against a detailed grid model before on-site deployment.
@@ -50,4 +51,4 @@ At each simulation step, the PLC receives measurements from the simulated grid, 
 - **Deployed in practice:** the controller tested in this environment went on to real-world operation.
 
 ## What this means for your project
-The same approach works for any PLC or embedded controller whose plant is expensive or dangerous to test on: run the real controller against a simulated process, automate the scenarios, and put them into CI. See [Test Automation & CI/CD](/services#test-automation).
+The same approach works for any PLC or embedded controller whose plant is expensive or dangerous to test on: run the real controller against a simulated process, automate the scenarios, and put them into CI. See [Test Automation & CI/CD](/services/#test-automation).

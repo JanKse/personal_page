@@ -1,4 +1,5 @@
 ---
+ogImage: '/og/devops-ai-plant-floor.png'
 title: 'Bringing DevOps and AI to the Plant Floor'
 description: 'Why industrial automation is catching up to modern software practice — and what it looks like to put AI agents, CI/CD, and substation engineering in the same workflow.'
 date: 2026-10-19
@@ -52,7 +53,7 @@ Bringing **DevOps** to this world isn't about buzzwords — it's about applying 
 
 1. **Version control for everything**, including PLC projects and test code, so changes are traceable and reviewable.
 2. **Automated testing against real hardware.** A Python-based framework can orchestrate end-to-end validation across physical test racks — exercising industrial protocols like PROFINET, DCP, SNMP, and LLDP — far more thoroughly and repeatably than manual signal-level checks.
-3. **Continuous integration and delivery.** A pipeline on something like Azure DevOps can unify builds, deployments, and test execution into one workflow, so every firmware change runs through the same gauntlet automatically.
+3. **Continuous integration and delivery.** A pipeline on something like Azure DevOps can unify builds, deployments, and test execution into one workflow, so every firmware change runs through the same gauntlet automatically. For a concrete PLC example, see [CI/CD for CODESYS 4 with GitHub Actions](/thoughts/codesys4-cicd-github-actions/).
 
 The payoff is the same one software teams discovered years ago: you catch regressions early, you increase test coverage without increasing effort, and the raw test data becomes something you can actually learn from — trends, defect analytics, flaky tests — instead of a pile of logs nobody reads.
 
@@ -60,8 +61,8 @@ The payoff is the same one software teams discovered years ago: you catch regres
 
 The thread connecting all three is simple: **treat industrial systems like software.** Describe them precisely, test them automatically, deliver them through pipelines — and now, let AI agents take over the repetitive orchestration on top.
 
-A concrete example of where this converges is **co-simulation**: coupling a professional power-system simulator with a real PLC controller over OPC UA, so control algorithms can be validated against a detailed grid model before anyone touches hardware on site. That's substation rigor, software-style testing, and tooling for physical systems in a single project.
+A concrete example of where this converges is [**co-simulation**](/projects/co-simulation/): coupling a professional power-system simulator with a real PLC controller over OPC UA, so control algorithms can be validated against a detailed grid model before anyone touches hardware on site. That's substation rigor, software-style testing, and tooling for physical systems in a single project.
 
 Industrial automation isn't going to turn into web development. The constraints are real — safety, determinism, long equipment lifecycles. But the practices that made software reliable at scale are arriving on the plant floor, and the engineers who can speak both languages are going to be the ones building that bridge.
 
-That's the work I care about. If you're doing something similar — or want help bringing test automation, CI/CD, or AI tooling into your industrial workflow — [get in touch](/contact).
+That's the work I care about. If you're doing something similar — or want help bringing [test automation and CI/CD](/services/#test-automation), or AI tooling into your industrial workflow — [get in touch](/contact/).

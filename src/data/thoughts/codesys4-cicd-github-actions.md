@@ -1,4 +1,6 @@
 ---
+seoTitle: 'CODESYS 4 CI/CD with c4-cli and GitHub Actions'
+ogImage: '/og/codesys4-cicd-github-actions.png'
 title: 'From IDE to Pipeline: CI/CD for CODESYS 4 with GitHub Actions'
 description: 'How CODESYS 4''s text-based projects and c4-cli bring real CI/CD to PLC code — a concrete GitHub Actions setup with compile gate, release automation, and hardware-free behavioral testing on a virtual controller.'
 date: 2026-10-20
@@ -10,7 +12,7 @@ tags:
     - 'IEC 61131-3'
 ---
 
-> Context: CODESYS 4 shipped in September 2026. Everyone talks about the browser UI, but the part that caught my eye is that a PLC project is now a folder of text files with a CLI called `c4-cli`. That's the piece we were always missing to put PLC code in a real pipeline, without fragile export scripts or bolt-on tooling. Below is how I'd wire it up with GitHub Actions.
+> Context: [CODESYS 4](https://www.codesys.com/products/engineering/codesys-4/) shipped in September 2026. Everyone talks about the browser UI, but the part that caught my eye is that a PLC project is now a folder of text files with a CLI called `c4-cli`. That's the piece we were always missing to put PLC code in a real pipeline, without fragile export scripts or bolt-on tooling. Below is how I'd wire it up with GitHub Actions.
 
 ---
 
@@ -480,6 +482,8 @@ You don't have to choose. Write and test in CODESYS 3, build in the CODESYS 4 pi
 Your IEC 61131-3 and CODESYS 3 skills carry over unchanged; what you add is the software-engineering layer around them.
 
 The same discipline, config as a versioned artifact behind an automated gate, is what substation engineering needs for IEC 61850 SCD files. I'll write that one up separately.
+
+Want a pipeline like this for your own PLC project? See [Test Automation & CI/CD](/services/#test-automation). For testing PLC logic against a simulated plant, read the [PowerFactory and AC500 co-simulation case study](/projects/co-simulation/).
 
 ---
 

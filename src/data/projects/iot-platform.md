@@ -1,7 +1,8 @@
 ---
 title: 'IoT Platform'
-description: 'IoT platform for Modbus and MQTT device management'
-alt: 'Generated image based on Iot Platform prompt'
+seoTitle: 'Industrial IoT Platform for Modbus TCP & MQTT'
+description: 'Self-hosted platform that connects industrial devices over Modbus TCP and MQTT, collects their telemetry and serves it through a FastAPI REST API.'
+alt: 'Illustration of a central IoT hub connected to icons of devices and services'
 imgPath: "../../assets/iot_platform_img.jpg"
 gitlab: "https://github.com/JanKse/iot_platform"
 date: 2024-12-14
@@ -15,7 +16,7 @@ tags:
     - 'Modbus'
 ---
 
-## IoT Platform
+## Overview
 A self-hosted platform for managing industrial IoT devices over **Modbus TCP** and **MQTT**. The system connects registered devices, collects their telemetry at regular intervals, and makes it available over a REST API.
 
 ## Technical Details
