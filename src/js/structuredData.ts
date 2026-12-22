@@ -5,7 +5,7 @@ const person = {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: 'Jan Ksenak',
-    alternateName: 'Ján Kseňák',
+    alternateName: 'Ján Kseňak',
     url: `${SITE}/about/`,
     jobTitle: 'SW Automation Engineer',
     sameAs: [
