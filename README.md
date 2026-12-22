@@ -1,48 +1,45 @@
-# Astro Starter Kit: Basics
+# janksenak.dev
+
+Personal website of Jan Ksenak, live at [janksenak.dev](https://janksenak.dev). Built with Astro and Tailwind CSS, hosted on Netlify.
+
+## Run it locally
+
+Requires Node.js 22.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # production build in ./dist/
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Where things are
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Path | Content |
+| :--- | :--- |
+| `src/pages/` | Pages, including Services and About |
+| `src/data/thoughts/` | Articles (Markdown) |
+| `src/data/projects/` | Projects and case studies (Markdown) |
+| `src/js/structuredData.ts` | Structured data for search engines |
+| `public/` | Static files and share images |
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Add an article
 
-## 🚀 Project Structure
+Create `src/data/thoughts/my-article.md`. The file name becomes the URL.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```yaml
+---
+title: 'Article title'
+description: 'One or two sentences, shown in search results.'
+date: 2026-12-22
+tags: ['PLC']
+# optional
+seoTitle: 'Different title for search results'
+ogImage: '/og/my-article.png'   # 1200 x 630, in public/og/
+---
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Deploy
 
-## 🧞 Commands
+A merge to `main` deploys the site. Every pull request gets a preview link from Netlify.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Keep `public/google19cbf9c3edfdf942.html`: Google Search Console uses it to verify the site.
