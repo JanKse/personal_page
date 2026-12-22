@@ -8,9 +8,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://janksenak.dev',
   integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/comming_soon'),
-    }),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],
