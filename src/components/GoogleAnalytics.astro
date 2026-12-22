@@ -39,6 +39,13 @@ const enabled = import.meta.env.PROD;
 						page_path: location.pathname + location.search,
 					});
 				});
+
+				// Delegated on document so it survives ClientRouter navigations.
+				document.addEventListener('click', (event) => {
+					if (!(event.target instanceof Element)) return;
+					const eventName = event.target.closest<HTMLElement>('[data-track]')?.dataset.track;
+					if (eventName) gtag('event', eventName);
+				});
 			}
 		</script>
 	</>
