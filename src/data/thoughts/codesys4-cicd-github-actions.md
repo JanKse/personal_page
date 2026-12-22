@@ -20,7 +20,7 @@ tags:
 
 For most of my career a PLC project was one binary blob. Sure, you could drop it in Git, but you couldn't *diff* it, *review* it, or *build* it on a server. Be honest: "version control" usually meant `machine_final_v3_REALLY_final.project` sitting in a shared folder.
 
-CODESYS 4 changes three things that actually matter here (I'm leaning on Simon Adamek's CODESYS 4 breakdown for the specifics):
+CODESYS 4 changes three things that actually matter here (I'm leaning on [Jacob K. Biedulski's CODESYS 4 breakdown](https://controlbyte.tech/blog/codesys-4-web-based-iec-61131-3-ide/) for the specifics):
 
 1. **The project is a folder of text files.** `.fbslib` (libraries), `.fbsdev` (device projects), `.fbsws` (workspaces); JSON/XML/plain text inside. Git diffs them like source code.
 2. **Deterministic dependencies.** `Libraries.json` (version ranges like `3.5.*`) plus `Libraries.lock.json` (exact resolved versions + SHA384). The build server uses *exactly* the libraries your laptop used.
@@ -176,7 +176,7 @@ Now "cutting a release" of a PLC library is one `git tag` — the same muscle me
 
 ## 6. A boot-app pipeline for small machines
 
-Adamek's article names a second production-ready use case: small device projects on Modbus TCP, like test benches and simple machines. `c4-cli bootapp compile` builds the boot application headless:
+Biedulski's article names a second production-ready use case: small device projects on Modbus TCP, like test benches and simple machines. `c4-cli bootapp compile` builds the boot application headless:
 
 ```yaml
   bootapp:
@@ -487,4 +487,4 @@ Want a pipeline like this for your own PLC project? See [Test Automation & CI/CD
 
 ---
 
-*Credit: CODESYS 4 feature breakdown based on Simon Adamek's "CODESYS 4: The Web-Based IEC 61131-3 IDE."*
+*Credit: CODESYS 4 feature breakdown based on MSc. Jacob K. Biedulski's ["CODESYS 4: The Web-Based IEC 61131-3 IDE"](https://controlbyte.tech/blog/codesys-4-web-based-iec-61131-3-ide/).*
