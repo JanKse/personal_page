@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+import { formatDate } from '../../js/helpers';
+import { articleJsonLd } from '../../js/structuredData';
 import { getCollection, render } from "astro:content";
 export const prerender = true
 export async function getStaticPaths() {
@@ -16,11 +18,16 @@ export async function getStaticPaths() {
 
 const {thought} = Astro.props;
 const { Content } = await render(thought);
+const { title, seoTitle, description, date, ogImage } = thought.data;
+const jsonLd = articleJsonLd({ title, description, date, image: ogImage, path: `/thoughts/${thought.id}/` });
 
 ---
-<Layout title={thought.data.title} description={thought.data.description} type="article">
+<Layout title={seoTitle ?? title} description={description} image={ogImage} imageAlt={title} type="article" jsonLd={jsonLd}>
     <article class="prose-neutral dark:prose-invert prose lg:prose-xl">
-        <h1>{thought.data.title}</h1>
+        <h1>{title}</h1>
+        <p class="not-prose mb-4 text-sm font-medium dark:text-neutral-400 text-neutral-600">
+            By <a href="/about/" rel="author" class="underline underline-offset-4 hover:opacity-[0.64]">Jan Ksenak</a> &middot; <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        </p>
         <div class="flex flex-wrap flex-row gap-1 w-full mb-4">
             {thought.data.tags.map(tag =>(
                 <div class="dark:bg-neutral-900 bg-neutral-200 inline-flex items-center rounded-md border dark:border-neutral-600 border-neutral-300 px-2.5 py-0.5 mx-0.5 my-0.5 font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 w-fit text-xs min-w-fit">

@@ -1,36 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { profileJsonLd } from '../js/structuredData';
 
 ---
 
-<Layout title="About" description="About Jan Ksenak – SW Automation Engineer based in the Czech Republic with experience at B&R, ABB and Siemens in industrial automation, test automation and CI/CD.">
+<Layout title="About Ján Kseňák" jsonLd={profileJsonLd} description="About Jan Ksenak (Ján Kseňák) – SW Automation Engineer based in the Czech Republic with experience at B&R, ABB and Siemens in industrial automation, test automation and CI/CD.">
         <section class="w-full space-y-8 flex-grow text-neutral-500 dark:text-neutral-400">
             <div class="flex items-center justify-center gap-10 px-4 md:px-6 flex-col lg:flex-row lg:gap-20">
                 <div class="flex flex-col items-start gap-6 w-full">
                     <div class="space-y-4">
-                        <h2 class="text-4xl font-semibold md:text-5xl dark:text-neutral-100 text-neutral-950 mb-4">About Me</h2>
+                        <h1 class="text-4xl font-semibold md:text-5xl dark:text-neutral-100 text-neutral-950 mb-4">About Me</h1>
                         <p class="max-w-[600px] md:text-xl lg:text-xl xl:text-xl">
-                            Hi, I am Jan, a passionate  <span class="dark:text-neutral-100 font-semibold text-neutral-950">SW Automation Engineer</span> based in the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Czech Republic</span>. I started my journey in 2019 and have since worked at companies like <span class="dark:text-neutral-100 font-semibold text-neutral-950">B&R Industrial Automation, ABB, and Siemens</span>, building everything from HMI interfaces and control systems to CI/CD pipelines and automated test environments. 
+                            Hi, I am Jan Ksenak (in Slovak: Ján Kseňák), a passionate <span class="dark:text-neutral-100 font-semibold text-neutral-950">SW Automation Engineer</span> based in the <span class="dark:text-neutral-100 text-neutral-950 font-semibold">Czech Republic</span>. I started my journey in 2019 and have since worked at companies like <span class="dark:text-neutral-100 font-semibold text-neutral-950">B&R Industrial Automation, ABB, and Siemens</span>, building everything from HMI interfaces and control systems to CI/CD pipelines and automated test environments. 
                             I am constantly learning <span class="dark:text-neutral-100 font-semibold text-neutral-950">new technologies</span> and enjoy bridging the gap between industrial automation and modern software engineering.
                         </p>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-balance">
                         <div class="gap-2.5">
-                            <h3 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Background</h3>
+                            <h2 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Background</h2>
                             <p>
                                 Studied Applied Informatics and Control at BUT in Brno, where I shifted my focus from general IT toward automation engineering. Since then, I have gained hands-on experience in power distribution, water treatment, battery production, and PLC firmware testing — always combining industrial know-how with modern software practices.
                             </p>
                         </div>
                         <div class="gap-2.5">
-                            <h3 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Skills</h3>
-                            <p>Python, C#, Git / GitHub, GitHub Actions, Docker, CI/CD, PostgreSQL, MongoDB, IEC 61131 Languages, ABB System 800xA, Siemens SIMATIC, OPC UA, IEC 61850, HMI / SCADA Development, Hardware Test Automation</p>
+                            <h2 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Skills</h2>
+                            <p>Python, C#, Git / GitHub, GitHub Actions, Docker, CI/CD, PostgreSQL, MongoDB, IEC 61131 Languages, CODESYS, ABB System 800xA, Siemens SIMATIC, OPC UA, IEC 61850, HMI / SCADA Development, Hardware Test Automation</p>
                         </div>
                         <div class="gap-2.5">
-                            <h3 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Interests</h3>
+                            <h2 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Interests</h2>
                             <p>Exploring new tech, DevOps, Test Automation, AI in industrial workflows, HMI Design</p>
                         </div>
                         <div class="gap-2.5">
-                            <h3 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Hobbies</h3>
+                            <h2 class="text-lg font-semibold dark:text-neutral-100 text-neutral-950">Hobbies</h2>
                             <p>Finance, technology, design, books, CrossFit, hiking, cooking and travelling.</p>
                         </div>
                     </div>

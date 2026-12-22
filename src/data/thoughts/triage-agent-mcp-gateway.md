@@ -1,4 +1,5 @@
 ---
+ogImage: '/og/triage-agent-mcp-gateway.png'
 title: 'From Nightly Failures to a Triage Agent: Building an AI Agent and an MCP Gateway'
 description: 'How I built an MCP gateway, a pydantic_ai triage agent and a feedback loop that learns only from human-confirmed verdicts, in the order it happened.'
 date: 2026-12-10
@@ -158,3 +159,5 @@ What I learned:
 - A 15-minute Friday loop: review the wrong verdicts, grow the golden set, improve the prompt.
 
 The model is the part I can swap. The gateway with clear permissions, the structured output, the tracing, the human feedback and the golden set are what make the agent measurable, and they stay when the model changes.
+
+Related: [Bringing DevOps and AI to the Plant Floor](/thoughts/devops-ai-plant-floor/) and [CI/CD for CODESYS 4 with GitHub Actions](/thoughts/codesys4-cicd-github-actions/).
