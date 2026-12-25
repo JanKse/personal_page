@@ -1,0 +1,16 @@
+---
+import { serviceCategories } from '../data/services';
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 dark:text-neutral-100 text-neutral-950">
+    {serviceCategories.map(category => (
+        <a href={category.href} class="rounded-xl border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-900 p-6 gap-4 hover:opacity-[0.8] flex flex-col">
+            <h2 class="font-medium text-2xl">{category.title}</h2>
+            <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">{category.teaser}</p>
+            <ul class="list-disc pl-5 space-y-1 text-sm dark:text-neutral-400 text-neutral-500 flex-grow">
+                {category.services.map(service => <li>{service.title}</li>)}
+            </ul>
+            <p class="text-sm font-medium">{category.cta} &rarr;</p>
+        </a>
+    ))}
+</div>

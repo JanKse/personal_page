@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageCard from '../components/PageCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ThoughtsSmallCard from '../components/ThoughtsSmallCard.astro';
+import ServiceCategoryCards from '../components/ServiceCategoryCards.astro';
 import CopyEmailButton from '../components/CopyEmailButton.astro';
 import { getCollection } from 'astro:content';
 import {sortByDate} from '../js/helpers'
@@ -10,22 +11,6 @@ import { homeJsonLd } from '../js/structuredData';
 const allProjects = await getCollection('projects');
 
 const ltsProjects = allProjects.sort((a,b)=> sortByDate(a.data.date, b.data.date)).slice(0,2)
-const tracks = [
-    {
-        label: 'Track A',
-        title: 'PLC & Industrial Protocols',
-        text: 'Protocol troubleshooting (Modbus, OPC UA, MQTT, PROFINET, IEC 61850) and documentation & audit of legacy PLC code. For integrators, machine builders and plant teams.',
-        cta: 'See Track A services',
-        href: '/services/#plc-protocols',
-    },
-    {
-        label: 'Track B',
-        title: 'Test Automation & CI/CD',
-        text: 'CI/CD and automated tests for PLC and embedded projects, plus hands-on verification & validation support. For product and engineering teams.',
-        cta: 'See Track B services',
-        href: '/services/#test-automation',
-    },
-];
 
 const engagement = [
     { label: 'Based in', value: 'Czech Republic (CET)' },
@@ -38,14 +23,14 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
 
 ---
 
-<Layout jsonLd={homeJsonLd} description="Freelance contractor for PLC test automation, CI/CD and industrial protocol troubleshooting (Modbus, OPC UA, PROFINET). Remote, based in the Czech Republic.">
+<Layout jsonLd={homeJsonLd} description="Freelance contractor for software & AI (Python backends, AI agents, test automation) and for PLC & industrial automation. Remote, based in the Czech Republic.">
    
     <div class="space-y-8">
         <div class="space-y-5">
             <h1 class="text-4xl lg:text-5xl font-semibold dark:text-neutral-100 text-neutral-950">
-                Hey, I'm Jan.<br>I make <span class="dark:text-neutral-400 text-neutral-500">industrial systems</span> easier to test.
+                Hey, I'm Jan.<br>I build <span class="dark:text-neutral-400 text-neutral-500">software</span> and industrial automation.
             </h1>
-            <p class="dark:text-neutral-400 text-neutral-600 text-pretty max-w-[700px]">Industrial test automation &amp; DevOps contractor. I help integrators fix PLC and protocol problems, and help product teams automate testing and CI/CD for PLC and embedded projects.</p>
+            <p class="dark:text-neutral-400 text-neutral-600 text-pretty max-w-[700px]">Freelance engineer with two separate areas of work: software &amp; AI for product teams, and PLC &amp; industrial automation for integrators, machine builders and plants.</p>
             <div class="flex flex-wrap items-center gap-3 dark:text-neutral-100 text-neutral-950">
                 <a href="/services/" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">View services</a>
                 <a href="/contact/" data-track="get_in_touch_click" class="border-neutral-300 dark:border-neutral-600 bg-neutral-200  dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
@@ -57,16 +42,7 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
                 ))}
             </ul>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 dark:text-neutral-100 text-neutral-950">
-            {tracks.map(track => (
-                <a href={track.href} class="rounded-xl border border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-900 p-6 space-y-2 hover:opacity-[0.8] block">
-                    <p class="text-xs font-semibold uppercase tracking-wider dark:text-neutral-400 text-neutral-500">{track.label}</p>
-                    <h2 class="font-medium text-lg">{track.title}</h2>
-                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">{track.text}</p>
-                    <p class="text-sm font-medium pt-1">{track.cta} &rarr;</p>
-                </a>
-            ))}
-        </div>
+        <ServiceCategoryCards />
         <div class="space-y-5">
             <h2 class="font-medium text-lg dark:text-neutral-100 text-neutral-950">New drops</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -94,7 +70,7 @@ const latestThoughts = (await getCollection('thoughts')).sort((a,b)=> sortByDate
             <PageCard title="thoughts" description="Dive into my quick thoughts." buttonText="View Feed">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
             </PageCard>
-            <PageCard title="projects" description="Explore my projects in test automation, industrial automation and software engineering." buttonText="View Projects">
+            <PageCard title="projects" description="Explore my projects in software engineering, test automation and industrial automation." buttonText="View Projects">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-globe"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
             </PageCard>        
         </div>

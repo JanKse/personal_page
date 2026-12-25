@@ -1,0 +1,16 @@
+---
+import ServiceCategoryPage from '../../components/ServiceCategoryPage.astro';
+import Highlight from '../../components/Highlight.astro';
+import { software } from '../../data/services';
+---
+
+<ServiceCategoryPage
+    category={software}
+    seoTitle="Python Backend, AI Agents & Test Automation"
+    description="Freelance software engineer for Python backends and APIs, AI agents and MCP tools, test automation and CI/CD. Fixed scope, remote, based in the Czech Republic."
+    tagline="Python backends, AI tooling and automated testing."
+    contextStep="Send what you have: a repository, an API description, your current process, or just the problem you want solved."
+    ctaText="Tell me what you want to build or automate, and I'll get back to you with a scope and a quote."
+>
+    I'm a software engineer working mainly in <Highlight>Python</Highlight>. I build services with <Highlight>FastAPI</Highlight>, <Highlight>PostgreSQL</Highlight> and <Highlight>Docker</Highlight>, tools that connect <Highlight>AI agents</Highlight> to real systems, and the automated tests and <Highlight>CI/CD</Highlight> pipelines that keep software reliable.
+</ServiceCategoryPage>
