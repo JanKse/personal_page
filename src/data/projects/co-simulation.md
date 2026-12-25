@@ -51,4 +51,4 @@ At each simulation step, the PLC receives measurements from the simulated grid, 
 - **Deployed in practice:** the controller tested in this environment went on to real-world operation.
 
 ## What this means for your project
-The same approach works for any PLC or embedded controller whose plant is expensive or dangerous to test on: run the real controller against a simulated process, automate the scenarios, and put them into CI. See [Test Automation & CI/CD](/services/#test-automation).
+The same approach works for any PLC or embedded controller whose plant is expensive or dangerous to test on: run the real controller against a simulated process, automate the scenarios, and put them into CI. See [Test Automation & CI/CD](/services/plc-automation/#test-automation).

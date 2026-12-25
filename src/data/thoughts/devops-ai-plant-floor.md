@@ -65,4 +65,4 @@ A concrete example of where this converges is [**co-simulation**](/projects/co-s
 
 Industrial automation isn't going to turn into web development. The constraints are real — safety, determinism, long equipment lifecycles. But the practices that made software reliable at scale are arriving on the plant floor, and the engineers who can speak both languages are going to be the ones building that bridge.
 
-That's the work I care about. If you're doing something similar — or want help bringing [test automation and CI/CD](/services/#test-automation), or AI tooling into your industrial workflow — [get in touch](/contact/).
+That's the work I care about. If you're doing something similar — or want help bringing [test automation and CI/CD](/services/plc-automation/#test-automation), or AI tooling into your industrial workflow — [get in touch](/contact/).

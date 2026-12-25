@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 
 const site = Astro.site ?? Astro.url;
-const fullTitle = title ? `${title} | ${SITE_NAME}` : `PLC Test Automation & CI/CD Contractor | ${SITE_NAME}`;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : `Software, AI & PLC Automation Contractor | ${SITE_NAME}`;
 const canonicalURL = new URL(Astro.url.pathname, site).href;
 const imageURL = new URL(typeof image === 'string' ? image : image.src, site).href;
 ---

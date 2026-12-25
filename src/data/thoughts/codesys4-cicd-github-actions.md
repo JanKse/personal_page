@@ -483,7 +483,7 @@ Your IEC 61131-3 and CODESYS 3 skills carry over unchanged; what you add is the 
 
 The same discipline, config as a versioned artifact behind an automated gate, is what substation engineering needs for IEC 61850 SCD files. I'll write that one up separately.
 
-Want a pipeline like this for your own PLC project? See [Test Automation & CI/CD](/services/#test-automation). For testing PLC logic against a simulated plant, read the [PowerFactory and AC500 co-simulation case study](/projects/co-simulation/).
+Want a pipeline like this for your own PLC project? See [Test Automation & CI/CD](/services/plc-automation/#test-automation). For testing PLC logic against a simulated plant, read the [PowerFactory and AC500 co-simulation case study](/projects/co-simulation/).
 
 ---
 

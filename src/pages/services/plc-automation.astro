@@ -1,0 +1,16 @@
+---
+import ServiceCategoryPage from '../../components/ServiceCategoryPage.astro';
+import Highlight from '../../components/Highlight.astro';
+import { plc } from '../../data/services';
+---
+
+<ServiceCategoryPage
+    category={plc}
+    seoTitle="PLC Testing, CI/CD & Protocol Troubleshooting"
+    description="PLC and protocol troubleshooting, legacy PLC code audits, PLC & HMI programming, test automation, CI/CD, V&V and simulation. Fixed scope, remote."
+    tagline="PLC programming, protocol troubleshooting and automated testing for industrial systems."
+    contextStep="Send what you have: packet captures and logs, a PLC project, your current test setup, or requirements and specs."
+    ctaText="Tell me about your system and what you need, and I'll get back to you with a scope and a quote."
+>
+    I'm an automation engineer who has commissioned real systems (<Highlight>ABB 800xA</Highlight>, <Highlight>AC500</Highlight>, <Highlight>IEC 61850</Highlight> substations, <Highlight>PROFINET</Highlight>/<Highlight>Modbus</Highlight>/<Highlight>OPC UA</Highlight>) and now works in verification &amp; validation with automated tests and CI/CD. I help integrators and plants with PLC and protocol problems, and product teams that want their PLC or embedded testing automated.
+</ServiceCategoryPage>

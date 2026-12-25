@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CopyEmailButton from './CopyEmailButton.astro';
+import type { ServiceCategory } from '../data/services';
+
+interface Props {
+    category: ServiceCategory;
+    seoTitle: string;
+    description: string;
+    tagline: string;
+    contextStep: string;
+    ctaText: string;
+}
+
+const { category, seoTitle, description, tagline, contextStep, ctaText } = Astro.props;
+
+const steps = [
+    { title: 'Share your context', text: contextStep },
+    { title: 'Scope and quote', text: 'You get a short proposal with a fixed scope, a delivery date and a price before any work starts.' },
+    { title: 'Delivery and hand-over', text: 'You get the result and the files behind it. Automated tooling speeds up routine work; every result is reviewed by me before you see it.' },
+];
+---
+
+<Layout title={seoTitle} description={description}>
+    <div class="flex flex-col w-full relative flex-grow">
+        <div class="space-y-10 lg:space-y-16 pb-8 text-left dark:text-neutral-100 text-neutral-950">
+            <section class="space-y-4">
+                <h1 class="text-4xl lg:text-5xl font-semibold">{category.title}</h1>
+                <p class="text-xl md:text-2xl font-medium dark:text-neutral-300 text-neutral-700 text-pretty">{tagline}</p>
+                <p class="max-w-[700px] md:text-lg dark:text-neutral-400 text-neutral-500 text-pretty"><slot /></p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/contact/" data-track="get_in_touch_click" class="dark:text-neutral-100 text-neutral-950 border-neutral-300 dark:border-neutral-600 bg-neutral-200 dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
+                    <CopyEmailButton />
+                </div>
+            </section>
+
+            <section class="space-y-5" aria-labelledby="what-i-do">
+                <h2 id="what-i-do" class="font-medium text-2xl">What I can do for you</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {category.services.map(service => (
+                        <article id={service.id} class="scroll-mt-24 rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 w-full flex flex-col">
+                            <div class="p-6 space-y-5 flex flex-col flex-grow">
+                                <div class="size-10 shrink-0 rounded-full dark:bg-neutral-700 bg-neutral-300 border border-neutral-300 dark:border-neutral-600 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={service.icon} />
+                                </div>
+                                <div class="space-y-2">
+                                    <h3 class="font-medium text-lg">{service.title}</h3>
+                                    <p class="dark:text-neutral-400 text-neutral-500 font-medium text-sm">{service.summary}</p>
+                                </div>
+                                <div class="space-y-2 flex-grow">
+                                    <h4 class="text-sm font-semibold">What you get</h4>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm dark:text-neutral-400 text-neutral-500">
+                                        {service.deliverables.map(item => <li>{item}</li>)}
+                                    </ul>
+                                    {service.link && (
+                                        <a href={service.link.href} class="inline-block pt-1 text-sm font-medium underline underline-offset-4 hover:opacity-[0.64]">{service.link.text} &rarr;</a>
+                                    )}
+                                </div>
+                                <p class="text-sm border-t dark:border-neutral-600 border-neutral-300 pt-4 dark:text-neutral-400 text-neutral-500">
+                                    <span class="font-semibold dark:text-neutral-100 text-neutral-950">For:</span> {service.audience}
+                                </p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section class="space-y-5" aria-labelledby="how-it-works">
+                <div class="space-y-1">
+                    <h2 id="how-it-works" class="font-medium text-lg">How it works</h2>
+                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">Fixed scope, clear deliverables, an engineer accountable for every result.</p>
+                </div>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {steps.map((step, i) => (
+                        <li class="border dark:border-neutral-600 border-neutral-300 p-6 rounded-md space-y-3">
+                            <div class="size-8 rounded-md dark:bg-neutral-800 bg-neutral-300 flex items-center justify-center font-semibold text-sm">{i + 1}</div>
+                            <h3 class="font-medium">{step.title}</h3>
+                            <p class="text-sm dark:text-neutral-400 text-neutral-500">{step.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section class="rounded-xl border dark:border-neutral-600 border-neutral-300 dark:bg-neutral-800 bg-neutral-100 p-6 space-y-4" aria-labelledby="cta">
+                <div class="space-y-1">
+                    <h2 id="cta" class="font-medium text-lg">Have a project in mind?</h2>
+                    <p class="text-sm font-medium dark:text-neutral-400 text-neutral-500">{ctaText}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="/contact/" data-track="get_in_touch_click" class="dark:text-neutral-100 text-neutral-950 border-neutral-300 dark:border-neutral-600 bg-neutral-200 dark:bg-neutral-700 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border hover:opacity-[0.64] h-9 px-4 py-2">Get in touch</a>
+                    <CopyEmailButton />
+                </div>
+            </section>
+        </div>
+    </div>
+</Layout>
