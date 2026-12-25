@@ -21,3 +21,17 @@ import CopyEmailButton from '../components/CopyEmailButton.astro';
         </div>
     </div>
 </Layout>
+
+<script>
+    // This page used to hold all the services, so links shared before the split still use these hashes.
+    const movedSections: Record<string, string> = {
+        '#plc-protocols': '/services/plc-automation/',
+        '#test-automation': '/services/plc-automation/#test-automation',
+    };
+
+    document.addEventListener('astro:page-load', () => {
+        if (!/^\/services\/?$/.test(window.location.pathname)) return;
+        const target = movedSections[window.location.hash];
+        if (target) window.location.replace(target);
+    });
+</script>
